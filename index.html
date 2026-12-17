@@ -8,13 +8,10 @@
       name="description"
       content="Lambda calculus you can watch reduce, a LaTeX editor, a SQL lab, four browser games and a crafting table. Mostly with no dependencies and no build step."
     />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="canonical" href="https://emyotyyy.github.io/" />
     <meta name="author" content="EmyoT" />
 
-    <!-- What the link looks like when it is pasted somewhere. The image is a
-         real 1200x630 file rather than a scaled favicon, because every one of
-         these places crops and compresses whatever it is given. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="EmyoT" />
     <meta property="og:url" content="https://emyotyyy.github.io/" />
@@ -28,7 +25,6 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A lambda term drawn as a Tromp diagram, signed EmyoT." />
     <meta property="og:locale" content="en" />
-
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="EmyoT — I build small things that make big ideas visible" />
     <meta
@@ -36,219 +32,153 @@
       content="Lambda calculus you can watch reduce, a LaTeX editor, a SQL lab, four browser games and a crafting table."
     />
     <meta name="twitter:image" content="https://emyotyyy.github.io/assets/og.png" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='28' font-family='serif' fill='%237aa2f7'%3E%CE%BB%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
-    <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="srt-bw/fonts/roboto-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="srt-bw/fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="srt-bw/tokens.css" />
+    <link rel="stylesheet" href="srt-bw/bundle.css" />
     <link rel="stylesheet" href="styles.css" />
-
-    <script>
-      // Reveals are opt-in from script, so the page is fully readable with no
-      // JavaScript at all rather than being a column of invisible sections.
-      document.documentElement.classList.add('js-reveal')
-
-      // Before first paint, or the page shows one theme and then swaps.
-      try {
-        var saved = localStorage.getItem('emyot-theme')
-        if (saved && saved !== 'system') {
-          document.documentElement.setAttribute('data-theme', saved)
-        }
-      } catch (e) {}
-    </script>
+    <script src="theme.js"></script>
   </head>
 
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav" id="nav">
-      <div class="wrap nav__inner">
-        <a class="nav__brand" href="#top">
-          <span class="nav__lambda" aria-hidden="true"></span>
-          <span class="nav__wordmark" role="img" aria-label="EmyoT"></span>
-        </a>
-        <nav class="nav__links">
+    <header class="hdr">
+      <div class="in">
+        <a class="wordmark" href="#top">EmyoT</a>
+        <nav class="nav" aria-label="Sections">
           <a href="#tromp">Lambda</a>
           <a href="#workbench">Workbench</a>
           <a href="#games">Games</a>
-          <a href="#elsewhere">Else</a>
+          <a href="#elsewhere">Other</a>
           <a href="#index">Everything</a>
           <a href="#about">About</a>
-          <div class="theme" id="theme">
-            <button
-              class="theme__button"
-              id="theme-button"
-              type="button"
-              aria-haspopup="true"
-              aria-expanded="false"
-              aria-label="Colour theme"
-            >
-              <span class="theme__dot" aria-hidden="true"></span>
-              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div class="theme__menu" id="theme-menu" role="menu" hidden>
-              <button type="button" role="menuitemradio" data-theme-value="system" aria-checked="true">
-                <span class="theme__swatch theme__swatch--system" aria-hidden="true"></span>System
-              </button>
-              <button type="button" role="menuitemradio" data-theme-value="light" aria-checked="false">
-                <span class="theme__swatch theme__swatch--light" aria-hidden="true"></span>Light
-              </button>
-              <button type="button" role="menuitemradio" data-theme-value="dark" aria-checked="false">
-                <span class="theme__swatch theme__swatch--dark" aria-hidden="true"></span>Dark
-              </button>
-              <button type="button" role="menuitemradio" data-theme-value="cream" aria-checked="false">
-                <span class="theme__swatch theme__swatch--cream" aria-hidden="true"></span>Cream
-              </button>
-            </div>
-          </div>
-
-          <a class="nav__icon" href="https://github.com/EmyoTyyy" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path
-                fill="currentColor"
-                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-              />
-            </svg>
-          </a>
         </nav>
+        <span class="spacer"></span>
+        <nav class="nav" aria-label="Elsewhere">
+          <a href="https://github.com/EmyoTyyy" rel="noopener">GitHub</a>
+        </nav>
+        <button class="btn ghost sm theme-toggle" type="button" id="theme-toggle">auto</button>
       </div>
     </header>
 
     <main id="main">
-      <!-- ─────────────────────────────────────────────── hero ── -->
+      <!-- hero -->
       <section class="hero" id="top">
-        <div class="wrap">
+        <div class="wrap hero__grid">
           <div class="hero__text">
-            <h1>I build small things that make <span class="hl">big ideas visible</span>.</h1>
+            <h1>I build small things <span>that make big ideas visible.</span></h1>
             <p class="lede">
               A lambda calculus you can watch reduce. A database you can poke at with SQL. A LaTeX
               editor that keeps your files on your own disk. Online games, a recipe app and a crafting
               table. Almost none of it has a build step, and almost none of it needs a server.
             </p>
-            <div class="hero__actions">
-              <a class="button button--primary" href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">
-                Open Tromp Diagrams
-              </a>
-              <a class="button button--ghost" href="#index">See everything</a>
+            <div class="actions">
+              <a class="btn primary" href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">Open Tromp Diagrams</a>
+              <a class="btn" href="#index">See everything</a>
             </div>
           </div>
 
-          <!-- The centrepiece: a real reduction, drawn by the real layout code. -->
-          <figure class="stage" id="stage">
-            <div class="lam3d" aria-hidden="true">
-              <div class="lam3d__spin"><span style="--d: 0">&#955;</span><span style="--d: 1">&#955;</span><span style="--d: 2">&#955;</span><span style="--d: 3">&#955;</span><span style="--d: 4">&#955;</span><span style="--d: 5">&#955;</span><span style="--d: 6">&#955;</span><span style="--d: 7">&#955;</span><span style="--d: 8">&#955;</span><span style="--d: 9">&#955;</span><span style="--d: 10">&#955;</span><span style="--d: 11">&#955;</span><span style="--d: 12">&#955;</span><span style="--d: 13">&#955;</span><span style="--d: 14">&#955;</span><span style="--d: 15">&#955;</span><span style="--d: 16">&#955;</span><span style="--d: 17">&#955;</span></div>
-            </div>
-
+          <!-- A real reduction, laid out by the tromp_diagrams code. -->
+          <figure class="stage">
             <figcaption class="stage__head">
-              <span class="stage__label">&#946;-reduction</span>
-              <span class="stage__title">plus 2 3</span>
+              <span class="lbl">Reduction</span>
+              <span class="stage__title mono">plus 2 3</span>
             </figcaption>
-
             <div class="stage__frame">
               <svg class="stage__svg" id="reduction" aria-hidden="true" focusable="false"></svg>
               <noscript>
-                <p class="stage__fallback">
-                  The diagram animates with JavaScript on. The whole of Tromp Diagrams works the
-                  same way: no build step, no backend, just a page.
-                </p>
+                <p class="stage__fallback">The diagram animates with JavaScript on.</p>
               </noscript>
             </div>
-
             <p class="stage__term mono" id="term">&#955;m n f x. m f (n f x)</p>
-
             <div class="stage__controls">
-              <button class="stage__play" id="play" type="button" aria-label="Pause the reduction">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h2v9H5z M9 3.5h2v9H9z" /></svg>
-              </button>
+              <button class="btn sm" id="play" type="button">Pause</button>
               <ol class="stage__steps" id="steps"></ol>
             </div>
           </figure>
         </div>
       </section>
 
-      <!-- ────────────────────────────────────────── vocabulary ── -->
-      <section class="section vocab" id="vocab">
+      <!-- vocabulary -->
+      <section class="block" id="vocab">
         <div class="wrap">
-          <div class="section__head" data-reveal>
+          <header class="block__head">
             <h2>Three lines, and you can already read one.</h2>
-            <ol class="rules">
-              <li><span class="rules__mark"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8H23"/></svg></span><span>A horizontal bar is a function.</span></li>
-              <li><span class="rules__mark"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 5H23 M13 5V19"/></svg></span><span>A vertical line dropping from it is the variable it binds.</span></li>
-              <li><span class="rules__mark"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M7 3V15 M19 3V15 M7 15H19"/></svg></span><span>A bar underneath joins a function to its argument.</span></li>
-            </ol>
-            <p class="rules__close">
-              That is the entire notation, and it is enough to draw every program that has ever
-              been written.
-            </p>
-          </div>
+          </header>
+          <ol class="rules">
+            <li><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8H23"/></svg><span>A horizontal bar is a function.</span></li>
+            <li><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 5H23 M13 5V19"/></svg><span>A vertical line dropping from it is the variable it binds.</span></li>
+            <li><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M7 3V15 M19 3V15 M7 15H19"/></svg><span>A bar underneath joins a function to its argument.</span></li>
+          </ol>
+          <p class="block__lede">
+            That is the entire notation, and it is enough to draw every program that has ever been
+            written.
+          </p>
 
-          <ul class="vocab__grid">
-            <li class="vocab__item" data-reveal style="--i: 0">
-              <div class="vocab__art"><svg viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="40" y2="24" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="40" stroke-linecap="butt"/></svg></div>
+          <ul class="cells cells--3">
+            <li class="cell">
+              <div class="cell__art"><svg width="54" height="48" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="40" y2="24" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="40" stroke-linecap="butt"/></svg></div>
               <h3>Identity</h3>
-              <p class="mono">&#955;x. x</p>
-              <p class="vocab__note">Takes a thing, hands it straight back.</p>
+              <p class="cell__term mono">&#955;x. x</p>
+              <p>Takes a thing, hands it straight back.</p>
             </li>
-            <li class="vocab__item" data-reveal style="--i: 1">
-              <div class="vocab__art"><svg viewBox="0 0 72 80" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="40" y2="24" stroke-linecap="square"/><line x1="24" y1="40" x2="40" y2="40" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="56" stroke-linecap="butt"/></svg></div>
+            <li class="cell">
+              <div class="cell__art"><svg width="54" height="60" viewBox="0 0 72 80" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="40" y2="24" stroke-linecap="square"/><line x1="24" y1="40" x2="40" y2="40" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="56" stroke-linecap="butt"/></svg></div>
               <h3>True</h3>
-              <p class="mono">&#955;x. &#955;y. x</p>
-              <p class="vocab__note">Takes two, forgets the second. Also <em>true</em>.</p>
+              <p class="cell__term mono">&#955;x. &#955;y. x</p>
+              <p>Takes two, forgets the second.</p>
             </li>
-            <li class="vocab__item" data-reveal style="--i: 2">
-              <div class="vocab__art"><svg viewBox="0 0 168 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="136" y2="24" stroke-linecap="square"/><line x1="24" y1="40" x2="136" y2="40" stroke-linecap="square"/><line x1="24" y1="56" x2="136" y2="56" stroke-linecap="square"/><line x1="32" y1="88" x2="96" y2="88" stroke-linecap="square"/><line x1="32" y1="72" x2="64" y2="72" stroke-linecap="square"/><line x1="96" y1="72" x2="128" y2="72" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="56" x2="64" y2="72" stroke-linecap="butt"/><line x1="96" y1="40" x2="96" y2="88" stroke-linecap="butt"/><line x1="128" y1="56" x2="128" y2="72" stroke-linecap="butt"/></svg></div>
+            <li class="cell">
+              <div class="cell__art"><svg width="126" height="96" viewBox="0 0 168 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="136" y2="24" stroke-linecap="square"/><line x1="24" y1="40" x2="136" y2="40" stroke-linecap="square"/><line x1="24" y1="56" x2="136" y2="56" stroke-linecap="square"/><line x1="32" y1="88" x2="96" y2="88" stroke-linecap="square"/><line x1="32" y1="72" x2="64" y2="72" stroke-linecap="square"/><line x1="96" y1="72" x2="128" y2="72" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="56" x2="64" y2="72" stroke-linecap="butt"/><line x1="96" y1="40" x2="96" y2="88" stroke-linecap="butt"/><line x1="128" y1="56" x2="128" y2="72" stroke-linecap="butt"/></svg></div>
               <h3>Substitution</h3>
-              <p class="mono">&#955;x. &#955;y. &#955;z. x z (y z)</p>
-              <p class="vocab__note">With K, enough to express anything computable.</p>
+              <p class="cell__term mono">&#955;x. &#955;y. &#955;z. x z (y z)</p>
+              <p>With K, enough to express anything computable.</p>
             </li>
-            <li class="vocab__item" data-reveal style="--i: 3">
-              <div class="vocab__art"><svg viewBox="0 0 232 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="200" y2="24" stroke-linecap="square"/><line x1="32" y1="88" x2="128" y2="88" stroke-linecap="square"/><line x1="24" y1="40" x2="104" y2="40" stroke-linecap="square"/><line x1="32" y1="72" x2="64" y2="72" stroke-linecap="square"/><line x1="64" y1="56" x2="96" y2="56" stroke-linecap="square"/><line x1="120" y1="40" x2="200" y2="40" stroke-linecap="square"/><line x1="128" y1="72" x2="160" y2="72" stroke-linecap="square"/><line x1="160" y1="56" x2="192" y2="56" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="40" x2="64" y2="72" stroke-linecap="butt"/><line x1="96" y1="40" x2="96" y2="56" stroke-linecap="butt"/><line x1="128" y1="24" x2="128" y2="88" stroke-linecap="butt"/><line x1="160" y1="40" x2="160" y2="72" stroke-linecap="butt"/><line x1="192" y1="40" x2="192" y2="56" stroke-linecap="butt"/></svg></div>
+            <li class="cell">
+              <div class="cell__art"><svg width="174" height="96" viewBox="0 0 232 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="200" y2="24" stroke-linecap="square"/><line x1="32" y1="88" x2="128" y2="88" stroke-linecap="square"/><line x1="24" y1="40" x2="104" y2="40" stroke-linecap="square"/><line x1="32" y1="72" x2="64" y2="72" stroke-linecap="square"/><line x1="64" y1="56" x2="96" y2="56" stroke-linecap="square"/><line x1="120" y1="40" x2="200" y2="40" stroke-linecap="square"/><line x1="128" y1="72" x2="160" y2="72" stroke-linecap="square"/><line x1="160" y1="56" x2="192" y2="56" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="40" x2="64" y2="72" stroke-linecap="butt"/><line x1="96" y1="40" x2="96" y2="56" stroke-linecap="butt"/><line x1="128" y1="24" x2="128" y2="88" stroke-linecap="butt"/><line x1="160" y1="40" x2="160" y2="72" stroke-linecap="butt"/><line x1="192" y1="40" x2="192" y2="56" stroke-linecap="butt"/></svg></div>
               <h3>Fixed point</h3>
-              <p class="mono">&#955;f. (&#955;x. f (x x)) (&#955;x. f (x x))</p>
-              <p class="vocab__note">How a language with no names writes a loop.</p>
+              <p class="cell__term mono">&#955;f. (&#955;x. f (x x)) (&#955;x. f (x x))</p>
+              <p>How a language with no names writes a loop.</p>
             </li>
-            <li class="vocab__item" data-reveal style="--i: 4">
-              <div class="vocab__art"><svg viewBox="0 0 168 96" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="32" y1="56" x2="96" y2="56" stroke-linecap="square"/><line x1="24" y1="24" x2="72" y2="24" stroke-linecap="square"/><line x1="32" y1="40" x2="64" y2="40" stroke-linecap="square"/><line x1="88" y1="24" x2="136" y2="24" stroke-linecap="square"/><line x1="96" y1="40" x2="128" y2="40" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="72" stroke-linecap="butt"/><line x1="64" y1="24" x2="64" y2="40" stroke-linecap="butt"/><line x1="96" y1="24" x2="96" y2="56" stroke-linecap="butt"/><line x1="128" y1="24" x2="128" y2="40" stroke-linecap="butt"/></svg></div>
+            <li class="cell">
+              <div class="cell__art"><svg width="126" height="72" viewBox="0 0 168 96" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="32" y1="56" x2="96" y2="56" stroke-linecap="square"/><line x1="24" y1="24" x2="72" y2="24" stroke-linecap="square"/><line x1="32" y1="40" x2="64" y2="40" stroke-linecap="square"/><line x1="88" y1="24" x2="136" y2="24" stroke-linecap="square"/><line x1="96" y1="40" x2="128" y2="40" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="72" stroke-linecap="butt"/><line x1="64" y1="24" x2="64" y2="40" stroke-linecap="butt"/><line x1="96" y1="24" x2="96" y2="56" stroke-linecap="butt"/><line x1="128" y1="24" x2="128" y2="40" stroke-linecap="butt"/></svg></div>
               <h3>Omega</h3>
-              <p class="mono">(&#955;x. x x) (&#955;x. x x)</p>
-              <p class="vocab__note">Reduces to itself. Runs forever, on purpose.</p>
+              <p class="cell__term mono">(&#955;x. x x) (&#955;x. x x)</p>
+              <p>Reduces to itself. Runs forever, on purpose.</p>
             </li>
-            <li class="vocab__item" data-reveal style="--i: 5">
-              <div class="vocab__art"><svg viewBox="0 0 168 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="136" y2="24" stroke-linecap="square"/><line x1="24" y1="40" x2="136" y2="40" stroke-linecap="square"/><line x1="32" y1="88" x2="64" y2="88" stroke-linecap="square"/><line x1="64" y1="72" x2="96" y2="72" stroke-linecap="square"/><line x1="96" y1="56" x2="128" y2="56" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="24" x2="64" y2="88" stroke-linecap="butt"/><line x1="96" y1="24" x2="96" y2="72" stroke-linecap="butt"/><line x1="128" y1="40" x2="128" y2="56" stroke-linecap="butt"/></svg></div>
+            <li class="cell">
+              <div class="cell__art"><svg width="126" height="96" viewBox="0 0 168 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="136" y2="24" stroke-linecap="square"/><line x1="24" y1="40" x2="136" y2="40" stroke-linecap="square"/><line x1="32" y1="88" x2="64" y2="88" stroke-linecap="square"/><line x1="64" y1="72" x2="96" y2="72" stroke-linecap="square"/><line x1="96" y1="56" x2="128" y2="56" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="24" x2="64" y2="88" stroke-linecap="butt"/><line x1="96" y1="24" x2="96" y2="72" stroke-linecap="butt"/><line x1="128" y1="40" x2="128" y2="56" stroke-linecap="butt"/></svg></div>
               <h3>Three</h3>
-              <p class="mono">&#955;f. &#955;x. f (f (f x))</p>
-              <p class="vocab__note">A number, written as "do something three times".</p>
+              <p class="cell__term mono">&#955;f. &#955;x. f (f (f x))</p>
+              <p>A number, written as "do something three times".</p>
             </li>
           </ul>
         </div>
       </section>
 
-      <!-- ─────────────────────────────────────────── the big one ── -->
-      <section class="section feature" id="tromp">
+      <!-- tromp diagrams -->
+      <section class="block" id="tromp">
         <div class="wrap">
-          <div class="feature__head" data-reveal>
-            <p class="eyebrow">The big one</p>
+          <header class="block__head">
+            <p class="kicker">The big one</p>
             <h2>Tromp Diagrams</h2>
-            <p class="feature__lede">
+            <p class="block__lede">
               A whole site for looking at lambda calculus instead of only reading it. Type an
               expression, watch it become a diagram, then watch the diagram evolve. Twelve pages of
               it, in plain HTML, CSS and JavaScript: no build step, no package manager, no backend,
               and no dependency on anything outside the folder.
             </p>
-            <div class="feature__actions">
-              <a class="button button--primary" href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">
-                Open the site
-              </a>
-              <a class="button button--ghost" href="https://github.com/EmyoTyyy/tromp_diagrams" rel="noopener">
-                Source
-              </a>
+            <div class="actions">
+              <a class="btn primary" href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">Open the site</a>
+              <a class="btn" href="https://github.com/EmyoTyyy/tromp_diagrams" rel="noopener">Source</a>
             </div>
-          </div>
+          </header>
 
-          <div class="feature__grid">
-            <article class="tile tile--wide" data-reveal style="--i: 0">
+          <div class="cells cells--3">
+            <article class="cell cell--wide">
               <h3>Visualizer</h3>
               <p>
                 The main tool. Several &#946;-reduction strategies side by side in multiple panes,
@@ -256,114 +186,88 @@
                 leave the page as a video.
               </p>
             </article>
-            <article class="tile" data-reveal style="--i: 1">
+            <article class="cell">
               <h3>Play</h3>
               <p>You get the diagram. You guess the expression.</p>
             </article>
-            <article class="tile" data-reveal style="--i: 2">
+            <article class="cell">
               <h3>Tree</h3>
-              <p>
-                Several strategies advanced in parallel, so you can see where they branch and where
-                they meet again.
-              </p>
+              <p>Several strategies advanced in parallel, so you can see where they branch and where they meet again.</p>
             </article>
-            <article class="tile tile--wide" data-reveal style="--i: 3">
+            <article class="cell cell--wide">
               <h3>Encodings, combinators, halting, history</h3>
               <p>
-                Reference pages that carry their weight: an encoding lab for naturals, booleans,
-                pairs and both Church and Scott lists, a combinator zoo with diagrams, a
-                step-by-step walk through the halting problem, and where all of it came from.
+                An encoding lab for naturals, booleans, pairs and both Church and Scott lists, a
+                combinator zoo with diagrams, a step-by-step walk through the halting problem, and
+                where all of it came from.
               </p>
             </article>
-            <article class="tile" data-reveal style="--i: 4">
+            <article class="cell">
               <h3>Learn</h3>
-              <p>
-                Guided lessons from variables and abstraction up through booleans, pairs, numerals
-                and lists.
-              </p>
+              <p>Guided lessons from variables and abstraction up through booleans, pairs, numerals and lists.</p>
             </article>
-            <article class="tile tile--tinted" data-reveal style="--i: 5">
+            <article class="cell">
               <h3>God mode</h3>
-              <p>
-                A headless reducer that skips the drawing entirely and just runs, for big 
-                expressions that take thousands of steps.
-              </p>
+              <p>A headless reducer that skips the drawing and just runs, for big expressions that take thousands of steps.</p>
             </article>
-            <article class="tile tile--tinted" data-reveal style="--i: 6">
+            <article class="cell">
               <h3>Achievements</h3>
-              <p>
-                Because I can, and that's all I need.
-              </p>
+              <p>Because I can, and that's all I need.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ───────────────────────────────────────────── the quote ── -->
-      <section class="quote" data-reveal>
-        <div class="wrap">
+      <!-- the quote -->
+      <section class="block quote">
+        <div class="wrap quote__grid">
           <blockquote>
             <p>Let me ask my best friend.</p>
           </blockquote>
           <div class="quote__body">
             <p>
-              I say this a lot, and yes the best friend is either ChatGPT or Claude, and while most
-              people don't agree with me, I still believe using AI in your everyday life isn't harmful.
+              I say this a lot, and yes, the best friend is either ChatGPT or Claude. Most people
+              don't agree with me, but I still believe using AI in your everyday life isn't harmful.
             </p>
             <p>
-              In fact, most of what is on this page was built with AI. That is not a shortcut, or at
-              least not the kind people mean. The parser still has to parse. The reducer still has 
-              to reduce. Nobody else is around at two in the morning when something breaks, so I still 
-              have to understand every line well enough to fix it.
+              Most of what is on this page was built with AI. That is not a shortcut, or at least not
+              the kind people mean. The parser still has to parse. The reducer still has to reduce.
+              Nobody else is around at two in the morning when something breaks, so I still have to
+              understand every line well enough to fix it.
             </p>
             <p>
-              What changed is how quickly an idea turns into a thing you can click on, and as someone 
-              who has a lot of ideas, what a relief !
+              What changed is how quickly an idea turns into a thing you can click on, and for
+              someone with a lot of ideas, that is a relief.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ────────────────────────────────────────── the workbench ── -->
-      <section class="section bench-section" id="workbench">
-        <div class="wrap">
-          <div class="bench__layout">
-            <div class="bench__intro" data-reveal>
-              <p class="eyebrow">Where it started</p>
-              <h2>A crafting table, in Terminale.</h2>
-              <p>
-                The first thing I built that had a schema, a route and a template which all had to
-                agree with each other: a crafting table in Flask, backed by SQL, rendered through
-                Jinja2.
-              </p>
-              <p>
-                So here is one made out of the things I have used since. Put materials in the grid
-                and it hands you back a project.
-              </p>
-              <p class="bench__meta">
-                The repository is private, so there is nothing to link.
-              </p>
-            </div>
+      <!-- the workbench -->
+      <section class="block" id="workbench">
+        <div class="wrap bench__layout">
+          <header class="block__head">
+            <p class="kicker">Where it started</p>
+            <h2>A crafting table, in Terminale.</h2>
+            <p class="block__lede">
+              The first thing I built that had a schema, a route and a template which all had to
+              agree with each other: a crafting table in Flask, backed by SQL, rendered through
+              Jinja2.
+            </p>
+            <p class="block__lede">
+              So here is one made out of the things I have used since. Put materials in the grid and
+              it hands you back a project.
+            </p>
+            <p class="meta">The repository is private, so there is nothing to link.</p>
+          </header>
 
-            <div class="bench__table" aria-hidden="true">
-              <div class="cube">
-                <div class="cube__face cube__face--top"></div>
-                <div class="cube__face cube__face--bottom"></div>
-                <div class="cube__face cube__face--front"></div>
-                <div class="cube__face cube__face--back"></div>
-                <div class="cube__face cube__face--left"></div>
-                <div class="cube__face cube__face--right"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bench" id="bench-ui" data-reveal>
-            <div class="bench__palette" role="group" aria-label="Materials">
-              <button class="bench__item" type="button" data-item="lam" aria-pressed="true">&#955;</button>
-              <button class="bench__item" type="button" data-item="tex" aria-pressed="false">TeX</button>
-              <button class="bench__item" type="button" data-item="sql" aria-pressed="false">SQL</button>
-              <button class="bench__item" type="button" data-item="js" aria-pressed="false">JS</button>
-              <button class="bench__item" type="button" data-item="py" aria-pressed="false">Py</button>
+          <div class="bench">
+            <div class="seg bench__palette" role="group" aria-label="Materials">
+              <button type="button" data-item="lam" aria-pressed="true">&#955;</button>
+              <button type="button" data-item="tex" aria-pressed="false">TeX</button>
+              <button type="button" data-item="sql" aria-pressed="false">SQL</button>
+              <button type="button" data-item="js" aria-pressed="false">JS</button>
+              <button type="button" data-item="py" aria-pressed="false">Py</button>
             </div>
 
             <div class="bench__craft">
@@ -378,281 +282,184 @@
                 <button class="bench__cell" type="button"></button>
                 <button class="bench__cell" type="button"></button>
               </div>
-
-              <div class="bench__arrow" aria-hidden="true">
-                <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M2 8h34 M30 3l6 5-6 5" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-
-              <div class="bench__out" id="bench-out" aria-live="polite" aria-label="Nothing yet"></div>
+              <span class="bench__arrow mono" aria-hidden="true">&#8594;</span>
+              <div class="bench__out" id="bench-out" aria-live="polite"></div>
             </div>
 
-            <div class="bench__actions">
-              <button class="button button--ghost button--small" type="button" id="bench-hint">
-                Show me one
-              </button>
-              <button class="button button--ghost button--small" type="button" id="bench-clear">
-                Clear
-              </button>
+            <div class="actions">
+              <button class="btn sm" type="button" id="bench-hint">Show me one</button>
+              <button class="btn ghost sm" type="button" id="bench-clear">Clear</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ────────────────────────────────────────────────── games ── -->
-      <section class="section games" id="games">
+      <!-- games -->
+      <section class="block" id="games">
         <div class="wrap">
-          <div class="section__head" data-reveal>
-            <p class="eyebrow">emyot.fun</p>
-            <h2>Online games, no install, no account, no way you finish any of them.</h2>
-            <p>
-              For real, they are really hard, pretty much impossible.
-            </p>
-          </div>
+          <header class="block__head">
+            <p class="kicker">emyot.fun</p>
+            <h2>Online games. No install, no account, no way you finish any of them.</h2>
+            <p class="block__lede">For real, they are really hard, pretty much impossible.</p>
+          </header>
 
-          <div class="games__grid">
-            <article class="game" data-reveal style="--i: 0">
-              <div class="game__art game__art--coreloom" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+          <div class="cells cells--2">
+            <article class="cell">
               <h3>Coreloom</h3>
               <p>
                 A programming puzzle. Place chips, wire their ports, and write assembly that turns
                 one stream of numbers into another. Twenty-three assignments.
               </p>
             </article>
-
-            <article class="game" data-reveal style="--i: 1">
-              <div class="game__art game__art--mansion" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
+            <article class="cell">
               <h3>The Shifting Mansion</h3>
               <p>
                 Top-down horror exploration. A cursed house that rearranges itself every night,
                 across five nights. Honestly kinda trash gameplay.
               </p>
             </article>
-
-            <article class="game" data-reveal style="--i: 2">
-              <div class="game__art game__art--lexicon" aria-hidden="true">
-                <span>&#5787;</span><span>&#5809;</span><span>&#5792;</span><span>&#5800;</span>
-                <span>&#5794;</span><span>&#5811;</span><span>&#5788;</span><span>&#5805;</span>
-              </div>
+            <article class="cell">
               <h3>The Drowned Lexicon</h3>
               <p>
                 Decipherment. Ninety signs of a dead script and no dictionary: work the language out
                 from the clay tablets alone. Every seed generates a different language.
               </p>
             </article>
-
-            <article class="game" data-reveal style="--i: 3">
-              <div class="game__art game__art--reactor" aria-hidden="true">
-                <span class="dial"><i></i></span><span class="dial"><i></i></span>
-                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-              </div>
+            <article class="cell">
               <h3>Decay Heat</h3>
               <p>
-                A reactor control room on the night shift. Analogue panels you have to turn your
-                head to read, thirteen ways a night goes wrong, and a plant simulated honestly
-                enough that the faults cascade on their own.
+                A reactor control room on the night shift. Analogue panels you have to turn your head
+                to read, thirteen ways a night goes wrong, and a plant simulated honestly enough that
+                the faults cascade on their own.
               </p>
             </article>
-
-            <article class="game game--wide" data-reveal style="--i: 4">
-              <div class="game__art game__art--detour"><svg class="board" viewBox="0 0 116 116" aria-hidden="true" focusable="false"><path class="board__grid" d="M4 4V112 M16 4V112 M28 4V112 M40 4V112 M52 4V112 M64 4V112 M76 4V112 M88 4V112 M100 4V112 M112 4V112 M4 4H112 M4 16H112 M4 28H112 M4 40H112 M4 52H112 M4 64H112 M4 76H112 M4 88H112 M4 100H112 M4 112H112"/><rect class="board__wall" x="40" y="38.5" width="24" height="3" rx="1.5"/><rect class="board__wall" x="74.5" y="64" width="3" height="24" rx="1.5"/><circle class="board__pawn" cx="58" cy="10" r="4"/><circle class="board__pawn board__pawn--b" cx="58" cy="106" r="4"/></svg></div>
+            <article class="cell cell--wide">
               <h3>Detour</h3>
               <p>
                 A 1v1 tactical race on a 9&#215;9 board. Move one step, or place a wall to lengthen
                 your opponent's route.
               </p>
-              <p class="project__links">
+              <p class="links">
                 <a href="https://emyotyyy.github.io/detour/" rel="noopener">Play</a>
                 <a href="https://github.com/EmyoTyyy/detour" rel="noopener">Source</a>
               </p>
             </article>
           </div>
 
-          <p class="games__cta" data-reveal>
-            <a class="button button--primary" href="https://emyotyyy.github.io/emyot.fun/" rel="noopener">
-              Open the shelf
-            </a>
-          </p>
+          <div class="actions block__foot">
+            <a class="btn primary" href="https://emyotyyy.github.io/emyot.fun/" rel="noopener">Open the shelf</a>
+          </div>
         </div>
       </section>
 
-      <!-- ─────────────────────────────────────────── everything else ── -->
-      <section class="section shelf" id="elsewhere">
+      <!-- everything else -->
+      <section class="block" id="elsewhere">
         <div class="wrap">
-          <div class="section__head" data-reveal>
+          <header class="block__head">
             <h2>Not all of it is a lambda.</h2>
-            <p>
-              Six other things, in six other directions. One of them ships as an installer, one
-              of them runs a village at night, and one of them is a flappy bird from a tutorial.
+            <p class="block__lede">
+              Six other things, in six other directions. One of them ships as an installer, one of
+              them runs a village at night, and one of them is a flappy bird from a tutorial.
             </p>
-          </div>
+          </header>
 
-          <div class="shelf__grid">
-            <!-- Sheaf: source on the left, a compiled page on the right, which
-                 is the whole point of the application in one picture. -->
-            <article class="shelf__card shelf__card--wide" data-reveal style="--i: 0">
-              <div class="editor" aria-hidden="true">
-                <div class="editor__bar"><span></span><span></span><span></span></div>
-                <div class="editor__panes">
-                  <pre class="editor__src mono"><span class="tex-cmd">\documentclass</span>{article}
-<span class="tex-cmd">\begin</span>{document}
-<span class="tex-cmd">\section</span>{Normalisation}
-Every term either reaches a
-normal form or it does not,
-and no one can tell you which.
-<span class="tex-cmd">\[</span> \int_0^\infty e^{-x^2}\,dx <span class="tex-cmd">\]</span>
-<span class="tex-cmd">\end</span>{document}</pre>
-                  <div class="editor__pdf">
-                    <span class="editor__sweep"></span>
-                    <span class="editor__h">1&nbsp;&nbsp;Normalisation</span>
-                    <span class="editor__line"></span>
-                    <span class="editor__line"></span>
-                    <span class="editor__line editor__line--short"></span>
-                    <span class="editor__formula">
-                      &#8747;<sub>0</sub><sup>&#8734;</sup>&nbsp;e<sup>&#8722;x&#178;</sup>&nbsp;dx
-                    </span>
-                    <span class="editor__line"></span>
-                    <span class="editor__line editor__line--short"></span>
-                  </div>
-                </div>
-              </div>
-              <div class="shelf__text">
+          <div class="cells cells--2">
+            <article class="cell cell--wide cell--split">
+              <div>
                 <h3>Sheaf</h3>
                 <p>
-                  A LaTeX editor that never takes your files anywhere. The project stays as
-                  ordinary folders on your own disk and compiles with the TeX distribution
-                  already installed on the machine, so nothing is uploaded and nothing is
-                  locked in. Electron, TypeScript and React, with two runtime dependencies in
-                  the whole application.
+                  A LaTeX editor that never takes your files anywhere. The project stays as ordinary
+                  folders on your own disk and compiles with the TeX distribution already installed
+                  on the machine, so nothing is uploaded and nothing is locked in. Electron,
+                  TypeScript and React, with two runtime dependencies in the whole application.
                 </p>
-                <p class="project__links">
+                <p class="links">
                   <a href="https://emyotyyy.github.io/sheaf/" rel="noopener">Site</a>
                   <a href="https://github.com/EmyoTyyy/sheaf" rel="noopener">Source</a>
                   <a href="https://github.com/EmyoTyyy/sheaf/releases/latest" rel="noopener">Download</a>
                 </p>
               </div>
+              <pre aria-label="A short LaTeX document"><b>\documentclass</b>{article}
+<b>\begin</b>{document}
+<b>\section</b>{Normalisation}
+Every term either reaches a
+normal form or it does not,
+and no one can tell you which.
+<b>\[</b> \int_0^\infty e^{-x^2}\,dx <b>\]</b>
+<b>\end</b>{document}</pre>
             </article>
 
-            <!-- Loups-Garous: the real cards from the project, fanned. -->
-            <article class="shelf__card shelf__card--wide shelf__card--flip" data-reveal style="--i: 1">
-              <div class="fan" aria-hidden="true">
-                <img class="fan__card" style="--i: -2; --a: 2" src="assets/lg-verso.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-                <img class="fan__card" style="--i: -1; --a: 1" src="assets/lg-voyante.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-                <img class="fan__card" style="--i: 0; --a: 0" src="assets/lg-loup-garou.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-                <img class="fan__card" style="--i: 1; --a: 1" src="assets/lg-sorciere-du-crepuscule.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-                <img class="fan__card" style="--i: 2; --a: 2" src="assets/lg-chasseur.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
-              </div>
-              <div class="shelf__text">
-                <h3>Loups-Garous</h3>
-                <p>
-                  Thirty-nine roles and thirty-five painted cards, in French, for the game that
-                  normally costs one person their evening. Around a table the phone goes round
-                  and deals. Online, the site itself takes the night: it calls each role in
-                  private, applies the powers, resolves the deaths and counts the votes, so the
-                  game master gets to play too. Nothing secret travels on the shared channel —
-                  every player has a second one that is only theirs.
-                </p>
-                <p class="shelf__meta">Not published yet. The art is mine, the night is long.</p>
-              </div>
+            <article class="cell cell--wide">
+              <ul class="cards" aria-label="Cards from the game">
+                <li><img src="assets/lg-verso.webp" alt="Card back" width="320" height="320" loading="lazy" decoding="async" /></li>
+                <li><img src="assets/lg-voyante.webp" alt="La Voyante" width="320" height="320" loading="lazy" decoding="async" /></li>
+                <li><img src="assets/lg-loup-garou.webp" alt="Loup-Garou" width="320" height="320" loading="lazy" decoding="async" /></li>
+                <li><img src="assets/lg-sorciere-du-crepuscule.webp" alt="La Sorcière du Crépuscule" width="320" height="320" loading="lazy" decoding="async" /></li>
+                <li><img src="assets/lg-chasseur.webp" alt="Le Chasseur" width="320" height="320" loading="lazy" decoding="async" /></li>
+              </ul>
+              <h3>Loups-Garous</h3>
+              <p>
+                Thirty-nine roles and thirty-five painted cards, in French, for the game that normally
+                costs one person their evening. Around a table the phone goes round and deals.
+                Online, the site itself takes the night: it calls each role in private, applies the
+                powers, resolves the deaths and counts the votes, so the game master gets to play
+                too. Nothing secret travels on the shared channel: every player has a second one that
+                is only theirs.
+              </p>
+              <p class="meta">Not published yet. The art is mine, the night is long.</p>
             </article>
 
-            <article class="shelf__card" data-reveal style="--i: 2">
-              <div class="mark mark--pot" aria-hidden="true">
-                <svg viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                  <path class="steam" d="M24 20c0-5 4-5 4-10s-4-5-4-8" />
-                  <path class="steam" d="M32 18c0-5 4-5 4-10s-4-5-4-8" />
-                  <path class="steam" d="M40 20c0-5 4-5 4-10s-4-5-4-8" />
-                  <path d="M12 26h40v14a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" />
-                  <path d="M8 26h48M52 30h6M12 30H6" />
-                </svg>
-              </div>
+            <article class="cell">
               <h3>EasyCookAI</h3>
               <p>
                 The model is not a chatbot bolted on the side: it finds recipes on the real web,
                 imports them, rewrites them when you ask, and rides along while you cook.
               </p>
             </article>
-
-            <article class="shelf__card" data-reveal style="--i: 3">
-              <div class="mark mark--swap" aria-hidden="true">
-                <svg viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path class="swap-a" d="M14 22h30l-7-7M50 34H20l7 7" />
-                  <circle cx="14" cy="34" r="5" />
-                  <circle cx="50" cy="22" r="5" />
-                </svg>
-              </div>
+            <article class="cell">
               <h3>SkillSwap Hub</h3>
               <p>
-                Trade skills, not money. The entire backend is <span class="mono">http.server</span>
-                and <span class="mono">sqlite3</span> — a working platform with nothing to install.
+                Trade skills, not money. The entire backend is <code>http.server</code> and
+                <code>sqlite3</code>: a working platform with nothing to install.
               </p>
             </article>
-
-            <article class="shelf__card" data-reveal style="--i: 4">
-              <div class="mark mark--todo" aria-hidden="true">
-                <svg viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="10" y="8" width="12" height="12" rx="3" />
-                  <path d="M30 14h24" />
-                  <rect x="10" y="26" width="12" height="12" rx="3" />
-                  <path d="M30 32h18" />
-                  <rect x="10" y="44" width="12" height="12" rx="3" />
-                  <path d="M30 50h21" />
-                  <path class="tick" d="M12.5 14.5l3 3 6-6.5" />
-                </svg>
-              </div>
+            <article class="cell">
               <h3>TODO</h3>
               <p>
-                Folder, then file, then task. A Node server of no dependencies that saves
+                Folder, then file, then task. A Node server with no dependencies that saves
                 everything as real files, readable with or without the app.
               </p>
             </article>
-
-            <article class="shelf__card" data-reveal style="--i: 5">
-              <div class="mark mark--bird" aria-hidden="true">
-                <svg viewBox="0 0 64 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
-                  <path d="M6 2v18h10V2M6 54V36h10v18" />
-                  <path d="M52 2v14h10V2M52 54V32h10v22" />
-                  <g class="bird">
-                    <circle cx="32" cy="28" r="7" />
-                    <path d="M39 27l5 2-5 2" />
-                    <path d="M27 27h6l-3 5z" />
-                  </g>
-                </svg>
-              </div>
+            <article class="cell">
               <h3>Flipy Bloup</h3>
               <p>
-                A flappy bird, from the Unity tutorial, in 2025. It is on this page because
-                everyone starts somewhere and pretending otherwise would be silly.
+                A flappy bird, from the Unity tutorial, in 2025. It is on this page because everyone
+                starts somewhere and pretending otherwise would be silly.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ──────────────────────────────────────────── the index ── -->
-      <section class="section index" id="index">
+      <!-- the index -->
+      <section class="block" id="index">
         <div class="wrap">
-          <div class="section__head" data-reveal>
-            <p class="eyebrow">SeQuenceLab</p>
+          <header class="block__head">
+            <p class="kicker">SeQuenceLab</p>
             <h2>Everything, as a query.</h2>
-            <p>
-              One of these is a small lab for exploring databases with SQL in the browser, so it
-              only seemed fair to let it introduce the rest.
+            <p class="block__lede">
+              One of these is a small lab for exploring databases with SQL in the browser, so it only
+              seemed fair to let it introduce the rest.
             </p>
-          </div>
+          </header>
 
-          <div class="query" data-reveal>
+          <div class="query">
             <div class="query__console">
               <span class="query__prompt mono" aria-hidden="true">sqlite&gt;</span>
               <div class="query__editor">
-                <pre class="query__paint mono" id="sql-paint" aria-hidden="true"></pre>
+                <pre class="query__paint" id="sql-paint" aria-hidden="true"></pre>
                 <textarea
-                  class="query__input mono"
+                  class="query__input"
                   id="sql"
                   rows="3"
                   spellcheck="false"
@@ -666,208 +473,120 @@ ORDER BY started DESC;</textarea>
               </div>
             </div>
 
-            <div class="query__chips" role="group" aria-label="Example queries">
-              <button type="button" data-sql="SELECT name, made_of, where_it_lives&#10;FROM   projects&#10;ORDER BY started DESC;">all of it</button>
-              <button type="button" data-sql="SELECT name, made_of&#10;FROM   projects&#10;WHERE  deps = 0;">nothing installed</button>
-              <button type="button" data-sql="SELECT name, started, where_it_lives&#10;FROM   projects&#10;WHERE  kind = 'game'&#10;ORDER BY started;">only the games</button>
-              <button type="button" data-sql="SELECT * FROM projects&#10;WHERE made_of LIKE '%JS%' OR made_of LIKE '%JavaScript%'&#10;ORDER BY started DESC LIMIT 5;">anything in JS</button>
-              <button type="button" data-sql="SELECT count(*) FROM projects;">how many</button>
+            <div class="chips query__chips" role="group" aria-label="Example queries">
+              <button class="chip" type="button" data-sql="SELECT name, made_of, where_it_lives&#10;FROM   projects&#10;ORDER BY started DESC;">all of it</button>
+              <button class="chip" type="button" data-sql="SELECT name, made_of&#10;FROM   projects&#10;WHERE  deps = 0;">nothing installed</button>
+              <button class="chip" type="button" data-sql="SELECT name, started, where_it_lives&#10;FROM   projects&#10;WHERE  kind = 'game'&#10;ORDER BY started;">only the games</button>
+              <button class="chip" type="button" data-sql="SELECT * FROM projects&#10;WHERE made_of LIKE '%JS%' OR made_of LIKE '%JavaScript%'&#10;ORDER BY started DESC LIMIT 5;">anything in JS</button>
+              <button class="chip" type="button" data-sql="SELECT count(*) FROM projects;">how many</button>
             </div>
 
             <div class="query__scroll">
-              <!-- These rows are the answer to the query above, written out so
-                   the index still reads with JavaScript off. With it on, the
-                   console replaces them on every keystroke. -->
+              <!-- The answer to the query above, written out so the index still
+                   reads with JavaScript off. With it on, the console replaces
+                   these rows on every keystroke. -->
               <table class="query__table">
                 <thead id="sql-head">
-                  <tr>
-                    <th>name</th>
-                    <th>made_of</th>
-                    <th>where_it_lives</th>
-                  </tr>
+                  <tr><th>name</th><th>made_of</th><th>where_it_lives</th></tr>
                 </thead>
                 <tbody id="sql-body">
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/sheaf/" rel="noopener">Sheaf</a></td>
-                    <td class="mono">Electron, TypeScript, React</td>
-                    <td>A local-first LaTeX editor. Projects stay as ordinary files and compile with the TeX distribution already on your machine.</td>
-                  </tr>
-                  <tr>
-                    <td>Loups-Garous</td>
-                    <td class="mono">HTML, CSS, JS</td>
-                    <td>Thirty-nine roles, and the site can run the night itself.</td>
-                  </tr>
-                  <tr>
-                    <td>EasyCookAI</td>
-                    <td class="mono">HTML, CSS, JS</td>
-                    <td>A recipe app where the model finds recipes on the real web, imports them, rewrites them on request, and rides along while you cook.</td>
-                  </tr>
-                  <tr>
-                    <td>TODO</td>
-                    <td class="mono">HTML, CSS, JS, Node</td>
-                    <td>Yes, I made my own TODO app. A tiny zero-dependency server that persists everything as real files you can read without the app.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/emyot.fun/" rel="noopener">emyot.fun</a></td>
-                    <td class="mono">JavaScript</td>
-                    <td>The games shelf. Only a few games but a lot of hours of gameplay available.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/emyot.fun/#coreloom" rel="noopener">Coreloom</a></td>
-                    <td class="mono">JavaScript</td>
-                    <td>Wire up chips, write assembly, twenty-three assignments.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/emyot.fun/#decay-heat" rel="noopener">Decay Heat</a></td>
-                    <td class="mono">JavaScript</td>
-                    <td>A reactor night shift, simulated honestly enough to cascade.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/emyot.fun/#drowned-lexicon" rel="noopener">The Drowned Lexicon</a></td>
-                    <td class="mono">JavaScript</td>
-                    <td>Ninety signs, no dictionary, a new language every seed.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/emyot.fun/#shifting-mansion" rel="noopener">The Shifting Mansion</a></td>
-                    <td class="mono">JavaScript</td>
-                    <td>A house that rearranges itself, five nights running.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/detour/" rel="noopener">Detour</a></td>
-                    <td class="mono">JavaScript</td>
-                    <td>Quoridor-style tactical game.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/sequencelab-js/" rel="noopener">SeQuenceLab</a></td>
-                    <td class="mono">JavaScript, SQL</td>
-                    <td>Explore a database with real SQL in a browser tab. Local first, then rebuilt so it could be hosted with no server behind it. Made primarily for school.</td>
-                  </tr>
-                  <tr>
-                    <td>SkillSwap Hub</td>
-                    <td class="mono">Python stdlib, SQLite</td>
-                    <td>Trade skills, not money. A peer-to-peer learning platform whose entire backend is http.server and sqlite3. No pip install.</td>
-                  </tr>
-                  <tr>
-                    <td>The Mansion</td>
-                    <td class="mono">Unity, C#</td>
-                    <td>The original: a mansion with bossfights. Later reborn in a browser as The Shifting Mansion.</td>
-                  </tr>
-                  <tr>
-                    <td><a href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">Tromp Diagrams</a></td>
-                    <td class="mono">HTML, CSS, JS</td>
-                    <td>Lambda calculus, drawn. The one this whole page is built out of.</td>
-                  </tr>
-                  <tr>
-                    <td>Flipy Bloup</td>
-                    <td class="mono">Unity, C#</td>
-                    <td>A flappy bird, from the tutorial. Everyone starts somewhere.</td>
-                  </tr>
-                  <tr>
-                    <td>HTML Crafting Table</td>
-                    <td class="mono">Python, Flask, SQL, Jinja2</td>
-                    <td>Where it started. Private repository.</td>
-                  </tr>
+                  <tr><td><a href="https://emyotyyy.github.io/sheaf/" rel="noopener">Sheaf</a></td><td class="mono">Electron, TypeScript, React</td><td>A local-first LaTeX editor. Projects stay as ordinary files and compile with the TeX distribution already on your machine.</td></tr>
+                  <tr><td>Loups-Garous</td><td class="mono">HTML, CSS, JS</td><td>Thirty-nine roles, and the site can run the night itself.</td></tr>
+                  <tr><td>EasyCookAI</td><td class="mono">HTML, CSS, JS</td><td>A recipe app where the model finds recipes on the real web, imports them, rewrites them on request, and rides along while you cook.</td></tr>
+                  <tr><td>TODO</td><td class="mono">HTML, CSS, JS, Node</td><td>Yes, I made my own TODO app. A tiny zero-dependency server that persists everything as real files you can read without the app.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/emyot.fun/" rel="noopener">emyot.fun</a></td><td class="mono">JavaScript</td><td>The games shelf. Only a few games, but a lot of hours of gameplay.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/emyot.fun/#coreloom" rel="noopener">Coreloom</a></td><td class="mono">JavaScript</td><td>Wire up chips, write assembly, twenty-three assignments.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/emyot.fun/#decay-heat" rel="noopener">Decay Heat</a></td><td class="mono">JavaScript</td><td>A reactor night shift, simulated honestly enough to cascade.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/emyot.fun/#drowned-lexicon" rel="noopener">The Drowned Lexicon</a></td><td class="mono">JavaScript</td><td>Ninety signs, no dictionary, a new language every seed.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/emyot.fun/#shifting-mansion" rel="noopener">The Shifting Mansion</a></td><td class="mono">JavaScript</td><td>A house that rearranges itself, five nights running.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/detour/" rel="noopener">Detour</a></td><td class="mono">JavaScript</td><td>Quoridor-style tactical game.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/sequencelab-js/" rel="noopener">SeQuenceLab</a></td><td class="mono">JavaScript, SQL</td><td>Explore a database with real SQL in a browser tab. Local first, then rebuilt so it could be hosted with no server behind it. Made primarily for school.</td></tr>
+                  <tr><td>SkillSwap Hub</td><td class="mono">Python stdlib, SQLite</td><td>Trade skills, not money. A peer-to-peer learning platform whose entire backend is http.server and sqlite3. No pip install.</td></tr>
+                  <tr><td>The Mansion</td><td class="mono">Unity, C#</td><td>The original: a mansion with bossfights. Later reborn in a browser as The Shifting Mansion.</td></tr>
+                  <tr><td><a href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">Tromp Diagrams</a></td><td class="mono">HTML, CSS, JS</td><td>Lambda calculus, drawn. The one this whole page is built out of.</td></tr>
+                  <tr><td>Flipy Bloup</td><td class="mono">Unity, C#</td><td>A flappy bird, from the tutorial. Everyone starts somewhere.</td></tr>
+                  <tr><td>HTML Crafting Table</td><td class="mono">Python, Flask, SQL, Jinja2</td><td>Where it started. Private repository.</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="query__note mono" id="sql-note">16 rows &#183; nothing installed in eleven of them</p>
+            <p class="query__note" id="sql-note">16 rows &#183; nothing installed in 11 of them</p>
           </div>
         </div>
       </section>
 
-      <!-- ────────────────────────────────────────────── timeline ── -->
-      <section class="section timeline" id="timeline">
+      <!-- timeline -->
+      <section class="block" id="timeline">
         <div class="wrap">
-          <div class="section__head" data-reveal>
+          <header class="block__head">
             <h2>Roughly in order.</h2>
-            <p>From a school project to a desktop application.</p>
-          </div>
+            <p class="block__lede">From a school project to a desktop application.</p>
+          </header>
 
-          <ol class="timeline__list">
-            <li data-reveal style="--i: 0">
-              <span class="timeline__when mono">Jan 2025</span>
-              <span class="timeline__what"><strong>HTML Crafting Table.</strong> Flask, SQL, Jinja2. A school project that got out of hand.</span>
-            </li>
-            <li data-reveal style="--i: 1">
-              <span class="timeline__when mono">Sep 2025</span>
-              <span class="timeline__what"><strong>Flipy Bloup.</strong> A flappy bird, from the Unity tutorial. My first thing with a game loop in it.</span>
-            </li>
-            <li data-reveal style="--i: 2">
-              <span class="timeline__when mono">May 2026</span>
-              <span class="timeline__what"><strong>Tromp Diagrams.</strong> Lambda calculus, drawn. The one I keep coming back to.</span>
-            </li>
-            <li data-reveal style="--i: 3">
-              <span class="timeline__when mono">Jun 2026</span>
-              <span class="timeline__what"><strong>SeQuenceLab</strong>, then a browser-only rebuild of it a day later. <strong>Detour</strong> the same month.</span>
-            </li>
-            <li data-reveal style="--i: 4">
-              <span class="timeline__when mono">Jul 2026</span>
-              <span class="timeline__what"><strong>emyot.fun.</strong> The games stopped being scattered and got a home.</span>
-            </li>
-            <li data-reveal style="--i: 5">
-              <span class="timeline__when mono">Aug 2026</span>
-              <span class="timeline__what"><strong>EasyCookAI</strong>, and <strong>Sheaf</strong>, the first one that ships as a real installable application, on Linux and Windows.</span>
-            </li>
+          <ol class="timeline">
+            <li><span class="timeline__when">Jan 2025</span><span><strong>HTML Crafting Table.</strong> Flask, SQL, Jinja2. A school project that got out of hand.</span></li>
+            <li><span class="timeline__when">Sep 2025</span><span><strong>Flipy Bloup.</strong> A flappy bird, from the Unity tutorial. My first thing with a game loop in it.</span></li>
+            <li><span class="timeline__when">May 2026</span><span><strong>Tromp Diagrams.</strong> Lambda calculus, drawn. The one I keep coming back to.</span></li>
+            <li><span class="timeline__when">Jun 2026</span><span><strong>SeQuenceLab</strong>, then a browser-only rebuild of it a day later. <strong>Detour</strong> the same month.</span></li>
+            <li><span class="timeline__when">Jul 2026</span><span><strong>emyot.fun.</strong> The games stopped being scattered and got a home.</span></li>
+            <li><span class="timeline__when">Aug 2026</span><span><strong>EasyCookAI</strong>, and <strong>Sheaf</strong>, the first one that ships as a real installable application, on Linux and Windows.</span></li>
           </ol>
         </div>
       </section>
-      <!-- ─────────────────────────────────────────────────── about ── -->
-      <section class="section about" id="about">
-        <div class="wrap about__layout">
-          <div class="about__text" data-reveal>
-            <p class="eyebrow">About</p>
-            <h2>Hi, I'm EmyoT.</h2>
-            <p>
-              I like ideas that turn out to be simpler than they look, and I like being able to
-              see them work. That is most of what is on this page: a calculus with three rules
-              that can compute anything, a database you can ask a question in a sentence, a
-              crafting grid where the whole game is which square you put things in.
-            </p>
-            <p>
-              I build nearly all of it without a framework, a build step or a package manager.
-              Not out of principle, but because I want to still understand it a year from now,
-              and because a folder of files will open on any machine for as long as browsers
-              exist. Most of it happens at night.
-            </p>
-            <p>
-              If you got something out of one of these, or found something broken, or just want
-              to argue about whether Omega should be allowed to exist, write to me.
-            </p>
 
-            <div class="about__actions">
-              <a class="button button--primary" href="mailto:emyotyyy@gmail.com">
-                emyotyyy@gmail.com
-              </a>
-              <a class="button button--ghost" href="now/">What I'm doing now</a>
-            </div>
+      <!-- about -->
+      <section class="block" id="about">
+        <div class="wrap">
+          <header class="block__head">
+            <p class="kicker">About</p>
+            <h2>Hi, I'm EmyoT.</h2>
+          </header>
+          <div class="about__text">
+            <p>
+              I like ideas that turn out to be simpler than they look, and I like being able to see
+              them work. That is most of what is on this page: a calculus with three rules that can
+              compute anything, a database you can ask a question in a sentence, a crafting grid
+              where the whole game is which square you put things in.
+            </p>
+            <p>
+              I build nearly all of it without a framework, a build step or a package manager. Not
+              out of principle, but because I want to still understand it a year from now, and
+              because a folder of files will open on any machine for as long as browsers exist.
+              Most of it happens at night.
+            </p>
+            <p>
+              If you got something out of one of these, or found something broken, or just want to
+              argue about whether Omega should be allowed to exist, write to me.
+            </p>
           </div>
 
-          <!-- The first two are what the query above actually returns. -->
-          <ul class="about__stats" data-reveal>
-            <li><strong>16</strong><span>projects on this page</span></li>
-            <li><strong>11</strong><span>with nothing to install</span></li>
-            <li><strong>3</strong><span>scripts behind this site</span></li>
-            <li><strong>2025</strong><span>the first one that counted</span></li>
-          </ul>
+          <!-- The first two are what the query above returns. -->
+          <div class="stats stats--4">
+            <div class="stat"><span class="lbl">Projects on this page</span><b>16</b></div>
+            <div class="stat"><span class="lbl">Nothing to install</span><b>11</b></div>
+            <div class="stat"><span class="lbl">Scripts behind this page</span><b>6</b></div>
+            <div class="stat"><span class="lbl">The first one that counted</span><b>2025</b></div>
+          </div>
+
+          <div class="actions block__foot">
+            <a class="btn primary" href="mailto:emyotyyy@gmail.com">emyotyyy@gmail.com</a>
+            <a class="btn" href="now/">What I'm doing now</a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap">
-        <div class="footer__mark" aria-hidden="true"><svg viewBox="0 0 232 128" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true" focusable="false"><line x1="24" y1="24" x2="200" y2="24" stroke-linecap="square"/><line x1="32" y1="88" x2="128" y2="88" stroke-linecap="square"/><line x1="24" y1="40" x2="104" y2="40" stroke-linecap="square"/><line x1="32" y1="72" x2="64" y2="72" stroke-linecap="square"/><line x1="64" y1="56" x2="96" y2="56" stroke-linecap="square"/><line x1="120" y1="40" x2="200" y2="40" stroke-linecap="square"/><line x1="128" y1="72" x2="160" y2="72" stroke-linecap="square"/><line x1="160" y1="56" x2="192" y2="56" stroke-linecap="square"/><line x1="32" y1="24" x2="32" y2="104" stroke-linecap="butt"/><line x1="64" y1="40" x2="64" y2="72" stroke-linecap="butt"/><line x1="96" y1="40" x2="96" y2="56" stroke-linecap="butt"/><line x1="128" y1="24" x2="128" y2="88" stroke-linecap="butt"/><line x1="160" y1="40" x2="160" y2="72" stroke-linecap="butt"/><line x1="192" y1="40" x2="192" y2="56" stroke-linecap="butt"/></svg></div>
-        <div class="footer__text">
-          <p><strong>EmyoT</strong>. Still mostly at night.</p>
-          <nav>
-            <a href="mailto:emyotyyy@gmail.com">Email</a>
-            <a href="https://github.com/EmyoTyyy" rel="noopener">GitHub</a>
-            <a href="now/">Now</a>
-            <a href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">Tromp Diagrams</a>
-            <a href="https://emyotyyy.github.io/sheaf/" rel="noopener">Sheaf</a>
-            <a href="https://emyotyyy.github.io/emyot.fun/" rel="noopener">Games</a>
-          </nav>
-        </div>
+    <footer class="foot">
+      <div class="wrap foot__in">
+        <p><span class="wordmark">EmyoT</span> <span class="muted">Still mostly at night.</span></p>
+        <nav class="nav" aria-label="Footer">
+          <a href="mailto:emyotyyy@gmail.com">Email</a>
+          <a href="https://github.com/EmyoTyyy" rel="noopener">GitHub</a>
+          <a href="now/">Now</a>
+          <a href="https://emyotyyy.github.io/tromp_diagrams/" rel="noopener">Tromp Diagrams</a>
+          <a href="https://emyotyyy.github.io/sheaf/" rel="noopener">Sheaf</a>
+          <a href="https://emyotyyy.github.io/emyot.fun/" rel="noopener">Games</a>
+        </nav>
       </div>
     </footer>
 

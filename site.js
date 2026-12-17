@@ -1,5 +1,6 @@
 /*
- * The moving parts: the reduction on the hero, the crafting grid, the reveals.
+ * The moving parts: the reduction on the hero, the crafting grid and the
+ * SQL console. Theme switching lives in theme.js, which loads in <head>.
  *
  * The reduction is interpolated per frame rather than handed to CSS, because
  * Chromium will not transition x1/y1/x2/y2 on an SVG <line>. Every segment
@@ -43,11 +44,8 @@
     svg.setAttribute('stroke', 'currentColor')
     svg.setAttribute('stroke-width', data.steps[0].sw)
 
-    var PLAY_PATH = 'M4.5 3 13 8l-8.5 5z'
-    var PAUSE_PATH = 'M5 3.5h2v9H5z M9 3.5h2v9H9z'
-
     function setIcon() {
-      playEl.querySelector('path').setAttribute('d', playing ? PAUSE_PATH : PLAY_PATH)
+      playEl.textContent = playing ? 'Pause' : 'Play'
       playEl.setAttribute('aria-label', playing ? 'Pause the reduction' : 'Play the reduction')
     }
 
@@ -247,7 +245,7 @@
   if (bench) {
     var RECIPES = window.CRAFTING_RECIPES || []
     var cells = [].slice.call(bench.querySelectorAll('.bench__cell'))
-    var palette = [].slice.call(document.querySelectorAll('.bench__item'))
+    var palette = [].slice.call(document.querySelectorAll('.bench__palette [data-item]'))
     var outEl = document.getElementById('bench-out')
     var held = null
     var grid = ['', '', '', '', '', '', '', '', '']
@@ -454,150 +452,5 @@
     })
 
     execute()
-  }
-
-  /* ────────────────────────────────────────────── pointer parallax ── */
-
-  // The perspective origin is moved rather than the object, so this composes
-  // with the spin already running on both of them instead of fighting it.
-  var deep = [].slice.call(document.querySelectorAll('.lam3d, .bench__table'))
-
-  if (deep.length && !calm && window.matchMedia('(pointer: fine)').matches) {
-    var REACH = 52
-    var eased = deep.map(function () {
-      return { x: 0, y: 0, tx: 0, ty: 0 }
-    })
-    var settled = true
-
-    function step() {
-      var moving = false
-      for (var i = 0; i < deep.length; i += 1) {
-        var s = eased[i]
-        s.x += (s.tx - s.x) * 0.11
-        s.y += (s.ty - s.y) * 0.11
-        deep[i].style.setProperty('--px', s.x.toFixed(2) + 'px')
-        deep[i].style.setProperty('--py', s.y.toFixed(2) + 'px')
-        if (Math.abs(s.tx - s.x) > 0.2 || Math.abs(s.ty - s.y) > 0.2) moving = true
-      }
-      if (moving) requestAnimationFrame(step)
-      else settled = true
-    }
-
-    window.addEventListener(
-      'pointermove',
-      function (event) {
-        deep.forEach(function (node, i) {
-          var box = node.getBoundingClientRect()
-          var dx = (event.clientX - (box.left + box.width / 2)) / (window.innerWidth / 2)
-          var dy = (event.clientY - (box.top + box.height / 2)) / (window.innerHeight / 2)
-          eased[i].tx = Math.max(-1, Math.min(1, dx)) * REACH
-          eased[i].ty = Math.max(-1, Math.min(1, dy)) * REACH
-        })
-        if (settled) {
-          settled = false
-          requestAnimationFrame(step)
-        }
-      },
-      { passive: true }
-    )
-  }
-
-  /* ──────────────────────────────────────────────────────── reveals ── */
-
-  if (!calm && 'IntersectionObserver' in window) {
-    var reveal = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return
-          entry.target.classList.add('is-in')
-          reveal.unobserve(entry.target)
-        })
-      },
-      { rootMargin: '0px 0px -6%' }
-    )
-    document.querySelectorAll('[data-reveal]').forEach(function (node) {
-      reveal.observe(node)
-    })
-  } else {
-    document.documentElement.classList.remove('js-reveal')
-  }
-
-  /* ────────────────────────────────────────────────── theme picker ── */
-
-  var themeButton = document.getElementById('theme-button')
-  var themeMenu = document.getElementById('theme-menu')
-
-  if (themeButton && themeMenu) {
-    var options = [].slice.call(themeMenu.querySelectorAll('[data-theme-value]'))
-
-    function readStored() {
-      try {
-        var saved = localStorage.getItem('emyot-theme')
-        // Same rename as the head script guards against.
-        if (saved === 'claude') saved = 'cream'
-        return saved || 'system'
-      } catch (e) {
-        return 'system'
-      }
-    }
-
-    function applyTheme(value) {
-      // "system" means take the attribute off entirely and let the media
-      // query in the stylesheet have it back.
-      if (value === 'system') document.documentElement.removeAttribute('data-theme')
-      else document.documentElement.setAttribute('data-theme', value)
-
-      options.forEach(function (button) {
-        button.setAttribute('aria-checked', button.dataset.themeValue === value ? 'true' : 'false')
-      })
-
-      try {
-        if (value === 'system') localStorage.removeItem('emyot-theme')
-        else localStorage.setItem('emyot-theme', value)
-      } catch (e) {}
-    }
-
-    function openMenu(open) {
-      themeMenu.hidden = !open
-      themeButton.setAttribute('aria-expanded', open ? 'true' : 'false')
-    }
-
-    themeButton.addEventListener('click', function (event) {
-      event.stopPropagation()
-      openMenu(themeMenu.hidden)
-    })
-
-    options.forEach(function (button) {
-      button.addEventListener('click', function () {
-        applyTheme(button.dataset.themeValue)
-        openMenu(false)
-        themeButton.focus()
-      })
-    })
-
-    document.addEventListener('click', function (event) {
-      if (!themeMenu.hidden && !themeMenu.contains(event.target)) openMenu(false)
-    })
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !themeMenu.hidden) {
-        openMenu(false)
-        themeButton.focus()
-      }
-    })
-
-    applyTheme(readStored())
-  }
-
-  /* ───────────────────────────────────────────── header on scroll ── */
-
-  var nav = document.getElementById('nav')
-  if (nav && 'IntersectionObserver' in window) {
-    var sentinel = document.createElement('div')
-    sentinel.style.cssText = 'position:absolute;top:0;height:1px;width:1px;'
-    document.body.appendChild(sentinel)
-    new IntersectionObserver(function (entries) {
-      nav.classList.toggle('nav--stuck', !entries[0].isIntersecting)
-    }).observe(sentinel)
   }
 })()

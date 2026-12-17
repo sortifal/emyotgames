@@ -67,7 +67,7 @@ window.PROJECTS = {
       made_of: 'JavaScript',
       started: '2026-07',
       deps: 0,
-      where_it_lives: 'The games shelf. Only a few games but a lot of hours of gameplay available.'
+      where_it_lives: 'The games shelf. Only a few games, but a lot of hours of gameplay.'
     },
     {
       name: 'Coreloom',
