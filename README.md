@@ -48,11 +48,12 @@ new place instead of being redrawn. Regenerate rather than edit it.
 
 `emyot.fun/` is the `site/` folder of
 [EmyoTyyy/emyot.fun](https://github.com/EmyoTyyy/emyot.fun) at commit `dd79935`,
-copied in unchanged apart from the footer's "Made by EmyoT", which now links
-back to this landing page. Its MIT licence is in `emyot.fun/LICENSE`. It keeps
-its own look rather than SRT-B&W. To update it, copy `site/` from a newer
-checkout over this folder and re-apply that one footer change, and drop the
-`external: true` flag from Detour's entry in `emyot.fun/js/home.js`.
+with its hub page (`emyot.fun/index.html`, `emyot.fun/js/home.js`) rebuilt on
+SRT-B&W and the same stylesheets as this landing page; its old `css/` and
+Poppins `fonts/` are gone. `img/detour.webp` is a fresh screenshot of the
+restyled Detour. The four games inside keep their own looks. Its MIT licence
+is in `emyot.fun/LICENSE`. To update a game, copy its folder from a newer
+checkout of `site/`; do not copy the hub's `index.html`, `css/` or `js/` back.
 
 `emyot.fun/detour/` is [EmyoTyyy/detour](https://github.com/EmyoTyyy/detour)
 at commit `2348f91` (MIT), without its `tools/` and `contour/` folders, which the
