@@ -6,19 +6,29 @@
     <title>No such page — EmyoT</title>
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- Root-relative paths: GitHub Pages serves this file at whatever
-         address was asked for, however deep. -->
-    <link rel="stylesheet" href="/srt-bw/tokens.css" />
-    <link rel="stylesheet" href="/srt-bw/bundle.css" />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/theme.js"></script>
+    <!-- GitHub Pages serves this file at whatever address was asked for,
+         however deep, so every path below hangs off a <base> that points at
+         the site's root: "/" on emyotyyy.github.io or locally, and the
+         repository folder (e.g. /emyotgames/) on a project page. -->
+    <script>
+      ;(function () {
+        var host = location.hostname
+        var first = location.pathname.split('/')[1]
+        var root = host === 'emyotyyy.github.io' || !/\.github\.io$/.test(host) || !first ? '/' : '/' + first + '/'
+        document.write('<base href="' + root + '" />')
+      })()
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="srt-bw/tokens.css" />
+    <link rel="stylesheet" href="srt-bw/bundle.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="theme.js"></script>
   </head>
 
   <body>
     <header class="hdr">
       <div class="in">
-        <a class="wordmark" href="/">EmyoT</a>
+        <a class="wordmark" href="./">EmyoT</a>
         <span class="spacer"></span>
         <button class="btn ghost sm theme-toggle" type="button" id="theme-toggle">auto</button>
       </div>
@@ -38,13 +48,13 @@
         <p class="query__note query__note--error">Error: no such row</p>
 
         <div class="actions">
-          <a class="btn primary" href="/">Back to the front</a>
-          <a class="btn" href="/#index">See everything</a>
+          <a class="btn primary" href="./">Back to the front</a>
+          <a class="btn" href="./#index">See everything</a>
         </div>
       </div>
     </main>
 
-    <script src="/srt-bw/bundle.js"></script>
+    <script src="srt-bw/bundle.js"></script>
     <script>
       SRTBW.asciiAuto()
 
