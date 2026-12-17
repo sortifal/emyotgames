@@ -15,10 +15,10 @@ window.PROJECTS = {
     'emyot.fun': 'https://emyotyyy.github.io/emyot.fun/',
     Detour: 'https://emyotyyy.github.io/detour/',
     SeQuenceLab: 'https://emyotyyy.github.io/sequencelab-js/',
-    Coreloom: 'https://emyotyyy.github.io/emyot.fun/#coreloom',
-    'Decay Heat': 'https://emyotyyy.github.io/emyot.fun/#decay-heat',
-    'The Drowned Lexicon': 'https://emyotyyy.github.io/emyot.fun/#drowned-lexicon',
-    'The Shifting Mansion': 'https://emyotyyy.github.io/emyot.fun/#shifting-mansion'
+    Coreloom: 'https://emyotyyy.github.io/emyot.fun/coreloom/',
+    'Decay Heat': 'https://emyotyyy.github.io/emyot.fun/decay-heat/',
+    'The Drowned Lexicon': 'https://emyotyyy.github.io/emyot.fun/drowned-lexicon/',
+    'The Shifting Mansion': 'https://emyotyyy.github.io/emyot.fun/shifting-mansion/'
   },
   rows: [
     {

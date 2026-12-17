@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emyotyyy.github.io/sitemap.xml
+Sitemap: https://sortifal.github.io/emyotgames/sitemap.xml
