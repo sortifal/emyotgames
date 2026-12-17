@@ -42,12 +42,11 @@ const GAMES = [
   },
   {
     title: 'Detour',
-    href: 'https://emyotyyy.github.io/detour/',
+    href: 'detour/',
     img: 'img/detour.webp',
     accent: '#1f97ad',
     accentDark: '#3fb9d2',
     kind: 'Tactical board game',
-    external: true,
     blurb: 'A 1v1 race across a 9×9 board. Move a step, or spend your turn walling your opponent into the long way around. Play a friend, or a bot that reads several moves ahead.',
   },
 ];

@@ -51,8 +51,18 @@ new place instead of being redrawn. Regenerate rather than edit it.
 copied in unchanged apart from the footer's "Made by EmyoT", which now links
 back to this landing page. Its MIT licence is in `emyot.fun/LICENSE`. It keeps
 its own look rather than SRT-B&W. To update it, copy `site/` from a newer
-checkout over this folder and re-apply that one footer change. Detour is not
-part of it and is still linked at emyotyyy.github.io/detour/.
+checkout over this folder and re-apply that one footer change, and drop the
+`external: true` flag from Detour's entry in `emyot.fun/js/home.js`.
+
+`emyot.fun/detour/` is [EmyoTyyy/detour](https://github.com/EmyoTyyy/detour)
+at commit `2348f91` (MIT), without its `tools/` and `contour/` folders, which the
+game does not load. It is on SRT-B&W through one extra stylesheet,
+`emyot.fun/detour/srt-bw.css`, loaded after Detour's own `styles.css`: it
+re-points Detour's colour, corner, shadow and font variables at the system's
+values and leaves the layout alone. The other changes, all in the two
+`index.html` files: Google Fonts replaced by the self-hosted ones, the drifting
+canvas background replaced by the SRT-B&W ASCII field, the Palette and Corners
+pickers removed, a link back to the shelf, and a grey favicon.
 
 ## Link preview
 

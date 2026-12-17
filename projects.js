@@ -13,7 +13,7 @@ window.PROJECTS = {
     'Tromp Diagrams': 'https://emyotyyy.github.io/tromp_diagrams/',
     Sheaf: 'https://emyotyyy.github.io/sheaf/',
     'emyot.fun': 'emyot.fun/',
-    Detour: 'https://emyotyyy.github.io/detour/',
+    Detour: 'emyot.fun/detour/',
     SeQuenceLab: 'https://emyotyyy.github.io/sequencelab-js/',
     Coreloom: 'emyot.fun/coreloom/',
     'Decay Heat': 'emyot.fun/decay-heat/',

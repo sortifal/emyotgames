@@ -1,0 +1,3207 @@
+/* ============================================================
+   Detour — the look
+   ------------------------------------------------------------
+   Everything visual is a role, and every role is set twice: once for paper and
+   once for the cold dark. On top of that sit four axes you can change from the
+   Appearance screen — palette, corners, pawns, board — each one an attribute on
+   <html> that this file reads. Nothing here is a one-off shade.
+
+   Surfaces are built, not listed: a neutral ramp per mode, with a few percent of
+   the palette's tint mixed into every step. That way a new palette is six colours
+   rather than twenty, and no palette can accidentally wreck the contrast the ramp
+   was chosen for.
+   ============================================================ */
+:root {
+  /* ---------- LIGHT: paper ---------- */
+  --n-bg: #f5f2ee;
+  --n-bg-deep: #e5e1da;
+  --n-surface: #edeae4;
+  --n-surface-2: #e2ded6;
+  --n-surface-3: #dbd6cd;
+  --n-line: #b0a99c;
+  --n-line-soft: #dbd6ce;
+  --n-text: #1b1917;
+  --n-muted: #4c4843;
+  --n-faint: #5f5b54;
+  --scrim: #241f19d9;
+  --shade: #241c12;
+  --lift: 0 6px 18px -12px #3a2e1e66;
+  --tint: var(--pl-tint, #c0552f);
+  --on-accent: var(--pl-on, #fdf7f0);
+
+  --me: var(--pl-me, #b8401f);
+  --opp: var(--pl-opp, #23467e);
+  --p2: var(--pl-p2, #63389b);
+  --p3: var(--pl-p3, #15616d);
+  --good: var(--pl-good, #276021);
+  --danger: var(--pl-danger, #8d1f20);
+
+  --v-brilliant: #0f6b63;
+  --v-best:      var(--good);
+  --v-excellent: #446e22;
+  --v-good:      #565f4c;
+  --v-book:      #72562f;
+  --v-inaccuracy:#8a6110;
+  --v-mistake:   #97460b;
+  --v-blunder:   var(--danger);
+  --v-miss:      #8a3826;
+
+  color-scheme: light;
+
+  /* ---------- the ramp, tinted ---------- */
+  /* surfaces take the tint; ink steps take a quarter of it, so text stays neutral
+     enough to read while still belonging to the palette */
+  --bg: color-mix(in srgb, var(--tint) 7%, var(--n-bg));
+  --bg-deep: color-mix(in srgb, var(--tint) 8%, var(--n-bg-deep));
+  --surface: color-mix(in srgb, var(--tint) 7%, var(--n-surface));
+  --surface-2: color-mix(in srgb, var(--tint) 8%, var(--n-surface-2));
+  --surface-3: color-mix(in srgb, var(--tint) 9%, var(--n-surface-3));
+  --line: color-mix(in srgb, var(--tint) 12%, var(--n-line));
+  --line-soft: color-mix(in srgb, var(--tint) 9%, var(--n-line-soft));
+  --text: color-mix(in srgb, var(--tint) 4%, var(--n-text));
+  --muted: color-mix(in srgb, var(--tint) 5%, var(--n-muted));
+  --faint: color-mix(in srgb, var(--tint) 5%, var(--n-faint));
+
+  --accent: var(--me);
+  --accent-deep: color-mix(in srgb, var(--me) 82%, var(--shade));
+  --me-soft: color-mix(in srgb, var(--me) 16%, transparent);
+  --opp-soft: color-mix(in srgb, var(--opp) 16%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+  --good-soft: color-mix(in srgb, var(--good) 16%, transparent);
+  --danger-soft: color-mix(in srgb, var(--danger) 15%, transparent);
+
+  /* ---------- shape: square by default, one attribute away from round ---------- */
+  --r-xs: 2px;
+  --r-sm: 3px;
+  /* A wall is a printed bar, on the board and on the menu's board alike, so both take
+     their corners from here and cannot drift apart. It deliberately does not follow the
+     corner setting: that shapes panels and buttons, and a wall rounded off with them
+     stops reading as a barrier. */
+  --r-wall: 3px;
+  --r-md: 4px;
+  --r-lg: 5px;
+  --r-xl: 6px;
+  --r-pawn: 50%;
+
+  --shadow-1: 0 0 0 0 transparent;
+  --shadow-2: 0 0 0 0 transparent;
+  --shadow-press: 0 0 0 0 transparent;
+
+  --cell: clamp(28px, 8.4vmin, 56px);
+  --gap: clamp(8px, 1.7vmin, 13px);
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+
+  /* Three voices. Bricolage is a display grotesque drawn with its irregularities
+     left in, which is where the page gets its character; Space Grotesk operates the
+     interface; Space Mono — Space Grotesk's own ancestor, so they fit without being
+     introduced — speaks for the machine: clocks, codes, notation, evaluations. */
+  --font-display: "Bricolage Grotesque", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  font-family: var(--font-ui);
+}
+
+/* ---------- DARK: cold ---------- */
+/* One block, applied from two places: whatever the system says, and whatever the
+   Appearance screen says, which wins. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --n-bg: #0c0e12;
+    --n-bg-deep: #07080b;
+    --n-surface: #14171e;
+    --n-surface-2: #1c202a;
+    --n-surface-3: #262b37;
+    --n-line: #39404f;
+    --n-line-soft: #1f232c;
+    --n-text: #e9ebf0;
+    --n-muted: #a2aab8;
+    --n-faint: #8e98a8;
+    --scrim: #04060ae6;
+    --shade: #05070c;
+    --lift: 0 8px 22px -14px #000000e6;
+    --tint: var(--pd-tint, #3b6ea8);
+    --on-accent: var(--pd-on, #1a0c07);
+
+    --me: var(--pd-me, #ff5c3b);
+    --opp: var(--pd-opp, #4e9fff);
+    --p2: var(--pd-p2, #a78bfa);
+    --p3: var(--pd-p3, #2dd4bf);
+    --good: var(--pd-good, #3ddc84);
+    --danger: var(--pd-danger, #ef5a5f);
+
+    --v-brilliant: #2dd4bf;
+    --v-best:      var(--good);
+    --v-excellent: #86d95f;
+    --v-good:      #9aa8b8;
+    --v-book:      #c0a16b;
+    --v-inaccuracy:#facc15;
+    --v-mistake:   #fb923c;
+    --v-blunder:   var(--danger);
+    --v-miss:      #f08a7a;
+
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --n-bg: #0c0e12;
+  --n-bg-deep: #07080b;
+  --n-surface: #14171e;
+  --n-surface-2: #1c202a;
+  --n-surface-3: #262b37;
+  --n-line: #39404f;
+  --n-line-soft: #1f232c;
+  --n-text: #e9ebf0;
+  --n-muted: #a2aab8;
+  --n-faint: #8e98a8;
+  --scrim: #04060ae6;
+  --shade: #05070c;
+  --lift: 0 8px 22px -14px #000000e6;
+  --tint: var(--pd-tint, #3b6ea8);
+  --on-accent: var(--pd-on, #1a0c07);
+
+  --me: var(--pd-me, #ff5c3b);
+  --opp: var(--pd-opp, #4e9fff);
+  --p2: var(--pd-p2, #a78bfa);
+  --p3: var(--pd-p3, #2dd4bf);
+  --good: var(--pd-good, #3ddc84);
+  --danger: var(--pd-danger, #ef5a5f);
+
+  --v-brilliant: #2dd4bf;
+  --v-best:      var(--good);
+  --v-excellent: #86d95f;
+  --v-good:      #9aa8b8;
+  --v-book:      #c0a16b;
+  --v-inaccuracy:#facc15;
+  --v-mistake:   #fb923c;
+  --v-blunder:   var(--danger);
+  --v-miss:      #f08a7a;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Appearance — palette, corners, pawns, board
+   ------------------------------------------------------------
+   Four attributes on <html>, each independent of the others and of the theme.
+   A palette is six colours per mode, not a stylesheet: the ramp above mixes the
+   tint into every surface, so a new one cannot break the contrast the neutral
+   steps were picked for.
+   ============================================================ */
+
+/* Press — vermilion against ink blue on paper; hot orange against electric blue in
+   the cold. The one the game shipped with. */
+:root[data-palette="press"] {
+  --pl-tint: #c0552f; --pl-me: #b8401f; --pl-opp: #23467e; --pl-good: #276021;
+  --pl-danger: #8d1f20; --pl-p2: #63389b; --pl-p3: #15616d; --pl-on: #fdf7f0;
+  --pd-tint: #3b6ea8; --pd-me: #ff5c3b; --pd-opp: #4e9fff; --pd-good: #3ddc84;
+  --pd-danger: #ef5a5f; --pd-p2: #a78bfa; --pd-p3: #2dd4bf; --pd-on: #1a0c07;
+}
+/* Dusk — ochre against violet. Warmer paper, an aubergine-tinted dark. */
+:root[data-palette="dusk"] {
+  --pl-tint: #8c6a46; --pl-me: #8f5405; --pl-opp: #57338f; --pl-good: #276021;
+  --pl-danger: #8d1f20; --pl-p2: #146b62; --pl-p3: #a03468; --pl-on: #fff8ec;
+  --pd-tint: #6b4fa8; --pd-me: #f5a524; --pd-opp: #b394fb; --pd-good: #4ade80;
+  --pd-danger: #ef5a5f; --pd-p2: #2dd4bf; --pd-p3: #f472b6; --pd-on: #1d1403;
+}
+/* Signal — magenta against cyan. The loudest of the four. */
+:root[data-palette="signal"] {
+  --pl-tint: #7d3c6e; --pl-me: #a3176b; --pl-opp: #0b5f72; --pl-good: #276021;
+  --pl-danger: #9b1d2e; --pl-p2: #8a6100; --pl-p3: #553bab; --pl-on: #fff0f8;
+  --pd-tint: #2f5f73; --pd-me: #ff4d9d; --pd-opp: #22d3ee; --pd-good: #4ade80;
+  --pd-danger: #f4616b; --pd-p2: #fbbf24; --pd-p3: #a78bfa; --pd-on: #1d0512;
+}
+/* Moss — rust against deep teal, with the green pushed to lime so "correct" can never
+   be mistaken for the opponent. */
+:root[data-palette="moss"] {
+  --pl-tint: #6c7a4e; --pl-me: #9c4a1f; --pl-opp: #15616d; --pl-good: #3d5a0d;
+  --pl-danger: #8d1f20; --pl-p2: #5b3aa6; --pl-p3: #8a6100; --pl-on: #fff6ee;
+  --pd-tint: #3f5a4a; --pd-me: #fb8b3c; --pd-opp: #2dd4bf; --pd-good: #a3e635;
+  --pd-danger: #ef5a5f; --pd-p2: #a78bfa; --pd-p3: #fbbf24; --pd-on: #1c0f04;
+}
+
+/* ---------- corners ---------- */
+:root[data-shape="round"] {
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r-md: 13px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+}
+
+* { box-sizing: border-box; }
+
+/* Any explicit display in this file outranks the browser's own [hidden] rule, and every
+   time that has happened it leaked a control onto a screen it did not belong on — a
+   Restart and an Import button sitting in a live online game, for one. The attribute is
+   how this app hides things, so it is settled once here rather than patched per component. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* film grain — breaks the digital flatness */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: .045;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] body::after { mix-blend-mode: overlay; opacity: .05; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after { mix-blend-mode: overlay; opacity: .05; }
+}
+
+/* build marker, tucked in the corner */
+.version {
+  position: fixed;
+  right: 10px;
+  bottom: 8px;
+  z-index: 30;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  opacity: .75;
+}
+
+/* the drifting board — sits behind everything, over the flat page ground */
+#bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+#app { position: relative; z-index: 1; min-height: 100dvh; display: grid; }
+
+.screen { display: none; }
+.screen.is-active { display: flex; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- Menu ---------- */
+#menu {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 6vh, 52px);
+  padding: 40px 22px 56px;
+  text-align: center;
+}
+
+.brand { display: flex; align-items: center; gap: 15px; animation: rise .5s var(--ease) both; }
+.brand-mark { display: block; }
+/* The name is set, not effected: the display face at full weight, one ink, and a rule
+   under it in the accent — a masthead rather than a gradient. */
+.brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 10vmin, 68px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: .9;
+  color: var(--text);
+  padding-bottom: .09em;
+  border-bottom: 4px solid var(--accent);
+}
+
+.menu-group:nth-child(1) 
+.menu-group:nth-child(2) 
+.menu-group:nth-child(3) 
+.game-card:not(.disabled):hover {
+  transform: translateY(-2px);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.game-card:not(.disabled):active { transform: translateY(0); box-shadow: inset 0 0 0 1px var(--line); }
+
+.soon {
+  position: absolute;
+  top: 11px;
+  right: 12px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  background: var(--surface-3);
+  border-radius: var(--r-xs);
+  padding: 3px 7px;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  transition: color .18s var(--ease), background .18s var(--ease);
+}
+.link-btn:hover { color: var(--text); background: var(--surface); }
+
+.name-field { display: flex; flex-direction: column; align-items: center; gap: 7px; width: min(260px, 80vw); margin-top: -8px; }
+.name-field label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.name-field .text-input { text-align: center; font-weight: 600; }
+
+.settings-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.setting { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.setting span { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+
+/* settings block on a host/setup surface (overlay or tournament card) */
+.setup-block { display: flex; flex-direction: column; gap: 9px; }
+.setup-block[hidden] { display: none; }
+.setup-label { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+/* Path's strength dial. The number is the point of the control, so it gets tabular figures
+   and room for four digits — it must not shuffle sideways as the handle moves. */
+.elo-row { display: flex; align-items: center; gap: 14px; }
+.elo-row input[type=range] {
+  flex: 1; appearance: none; -webkit-appearance: none; background: none; height: 22px; margin: 0; cursor: pointer;
+}
+.elo-row input[type=range]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px; background: var(--surface-3); border: 1px solid var(--line-soft);
+}
+.elo-row input[type=range]::-moz-range-track {
+  height: 4px; border-radius: 2px; background: var(--surface-3); border: 1px solid var(--line-soft);
+}
+.elo-row input[type=range]::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin-top: -7px;
+  border-radius: 50%; background: var(--tint); border: 2px solid var(--surface);
+}
+.elo-row input[type=range]::-moz-range-thumb {
+  width: 16px; height: 16px; border: 2px solid var(--surface); border-radius: 50%; background: var(--tint);
+}
+.elo-row input[type=range]:focus-visible { outline: 2px solid var(--tint); outline-offset: 3px; }
+.elo-val {
+  min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums;
+  font-size: 17px; font-weight: 650; color: var(--text);
+}
+.elo-note { margin: 0; font-size: 12px; color: var(--faint); }
+.overlay-card .setup-block { margin-bottom: 22px; }
+.settings-row[hidden] { display: none; }   /* the .settings-row class would otherwise beat [hidden] */
+
+/* read-only settings (a tournament guest viewing the host's choices) */
+.set-value {
+  width: 72px;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.num-input {
+  width: 72px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.num-input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* custom +/- steppers wrapping the number inputs (native spinners hidden) */
+.stepper { display: flex; align-items: stretch; gap: 5px; }
+.stepper .num-input { width: 46px; }
+.step-btn {
+  flex: 0 0 auto;
+  width: 26px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .16s var(--ease), box-shadow .16s var(--ease), color .16s var(--ease), transform .12s var(--spring);
+}
+.step-btn:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, var(--line)); color: var(--accent); }
+.step-btn:active { transform: translateY(1px); }
+.num-input::-webkit-outer-spin-button,
+.num-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.num-input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* segmented control (board-size modifier) */
+.segmented { display: flex; gap: 5px; }
+.seg-btn {
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 8px 11px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background .16s var(--ease), box-shadow .16s var(--ease), color .16s var(--ease);
+}
+.seg-btn:hover { background: var(--surface-2); color: var(--text); }
+.seg-btn.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+/* on/off modifier toggle */
+.toggle-btn {
+  min-width: 54px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .16s var(--ease), box-shadow .16s var(--ease), color .16s var(--ease);
+}
+.toggle-btn:hover { background: var(--surface-2); color: var(--text); }
+.toggle-btn.on { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+
+/* settings host: base steppers row + a Modifiers dropdown */
+.settings-host { display: flex; flex-direction: column; align-items: center; gap: 11px; width: 100%; }
+.mods {
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+}
+.mods-summary {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mods-summary::after { content: "▾"; color: var(--faint); transition: transform .26s var(--ease); }
+.mods[data-open="true"] .mods-summary::after { transform: rotate(180deg); }
+.mods-summary:hover { color: var(--text); background: var(--surface-2); }
+/* the 0fr -> 1fr grid trick: a real height animation with no measuring and no JS */
+.mods-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .26s var(--ease);
+}
+.mods-body > * { overflow: hidden; min-height: 0; }
+/* nothing on the collapsing child may have padding of its own — see mountSettings */
+.mods-clip { padding: 0; }
+.mods[data-open="true"] .mods-body { grid-template-rows: 1fr; }
+.mods-grid { padding: 14px; box-shadow: inset 0 1px 0 var(--line-soft); }
+@media (prefers-reduced-motion: reduce) { .mods-body { transition: none; } }
+
+/* pre-placed neutral walls (random-walls modifier) — owned by nobody */
+.wall.neutral { background: var(--muted); }
+
+/* ---------- Sub-screens (online + tournaments): a back button top-left, content centered ---------- */
+.sheet {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px;
+  width: 100%;
+}
+
+.back-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 15px 0 9px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  /* Celui de Super Tic-Tac-Toe est un <a> -- il quitte la page -- et tous les autres sont des
+     <button>. Sans ca le navigateur lui souligne son texte et il ne ressemble plus aux autres. */
+  text-decoration: none;
+  transition: background .18s var(--ease), box-shadow .18s var(--ease), color .18s var(--ease), transform .18s var(--spring);
+}
+.back-btn:hover { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.back-btn:active { transform: translateY(1px); }
+.back-arrow { width: 20px; height: 20px; display: block; flex: 0 0 auto; }
+/* in the game hud the back button sits inline with the status + action buttons */
+.hud .back-btn { align-self: auto; }
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+
+.online-panel {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(340px, 100%);
+  text-align: center;
+}
+#online-choice { display: flex; flex-direction: column; gap: 22px; }
+#online-choice[hidden] { display: none; }
+.online-or { color: var(--faint); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.join-row { display: flex; gap: 8px; width: 100%; }
+
+.code-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.code-input::placeholder { color: var(--faint); letter-spacing: .2em; }
+.code-input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+
+#friend-lobby { width: 100%; }
+#friend-lobby[hidden] { display: none; }   /* the ID rule above otherwise overrode the hidden attribute, leaking a "----" code block onto the menu */
+.online-status { font-size: 13.5px; color: var(--muted); min-height: 20px; }
+.btn.big { padding: 15px 22px; font-size: 16px; width: 100%; }
+
+/* matchmaking spinner */
+.mm-spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin .9s linear infinite;
+  margin: 4px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Tournament ---------- */
+.panel-lead { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.text-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+}
+.text-input::placeholder { color: var(--faint); }
+.text-input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* ---------- Tournament card (local setup, online lobby, standings) ---------- */
+.tcard {
+  margin: auto;
+  width: min(420px, 100%);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  animation: rise .4s var(--ease) both;
+}
+.tcard-head {
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: var(--surface-3);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.tcard-list { display: flex; flex-direction: column; min-height: 56px; }
+.tcard-list:empty::after {
+  content: "No players yet";
+  padding: 22px 20px;
+  font-size: 13.5px;
+  color: var(--faint);
+  text-align: center;
+}
+.trow {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 20px;
+  box-shadow: inset 0 -1px 0 var(--line-soft);
+  font-variant-numeric: tabular-nums;
+  animation: rise .3s var(--ease) both;
+}
+.trow:last-child { box-shadow: none; }
+.t-rank { color: var(--faint); font-weight: 700; font-size: 13px; text-align: center; }
+.t-name { font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-tag { margin-left: 5px; font-size: 11.5px; font-weight: 600; color: var(--faint); letter-spacing: .02em; }
+.t-score { font-weight: 700; font-size: 15px; color: var(--text); min-width: 22px; text-align: right; }
+.t-remove {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.t-remove:hover { background: var(--danger-soft); color: var(--danger); }
+.trow.t-winner { background: var(--accent-soft); }
+.trow.t-winner .t-rank, .trow.t-winner .t-score { color: var(--accent); }
+.trow.t-winner .t-name::after { content: " ♛"; color: var(--accent); }
+
+.tcard-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px 20px 18px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.tadd-row { display: flex; gap: 8px; }
+.tadd-row .btn { flex: 0 0 auto; white-space: nowrap; }
+.tcard-note { text-align: center; font-size: 13px; font-weight: 500; color: var(--muted); min-height: 18px; }
+.tjoin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+.tjoin-label { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
+.tjoin-code {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Live games (concurrent matches in the current round) ---------- */
+.live-games { display: flex; flex-direction: column; box-shadow: inset 0 -1px 0 var(--line); }
+.lg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  box-shadow: inset 0 -1px 0 var(--line-soft);
+  font-size: 13.5px;
+}
+.lg-row:last-child { box-shadow: none; }
+.lg-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.lg-row.done .lg-dot { background: var(--faint); box-shadow: none; }
+.lg-label { flex: 1; min-width: 0; font-weight: 600; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-watch {
+  flex: 0 0 auto;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: background .16s var(--ease), box-shadow .16s var(--ease), color .16s var(--ease);
+}
+.lg-watch:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.lg-watch:disabled { color: var(--muted); cursor: default; background: none; box-shadow: none; font-weight: 500; }
+.lg-cool { padding: 13px 20px; font-size: 13px; color: var(--accent); text-align: center; box-shadow: inset 0 -1px 0 var(--line-soft); }
+
+/* ---------- Tournament chat ---------- */
+.chat {
+  margin: 14px auto 0;
+  width: min(420px, 100%);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px 15px;
+  max-height: 168px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.chat-log:empty::after { content: "No messages yet — say hi."; color: var(--faint); font-size: 12.5px; }
+.chat-msg { word-break: break-word; }
+.chat-msg .chat-name { font-weight: 700; color: var(--accent); margin-right: 6px; }
+.chat-msg.you .chat-name { color: var(--muted); }
+.chat-form { display: flex; gap: 8px; padding: 11px 13px; box-shadow: inset 0 1px 0 var(--line-soft); }
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 13px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.chat-input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+.chat-form .btn { flex: 0 0 auto; }
+
+/* ---------- Game ---------- */
+#game {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 24px;
+  width: 100%;
+  /* dragging a wall across labels and coordinates would otherwise select them and leave a
+     smear of highlighted text behind the gesture */
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* …except the things you actually read and copy */
+#game input, #game .chat-log { -webkit-user-select: text; user-select: text; }
+
+.hud {
+  width: min(560px, 100%);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* play area — stacked on phones, three columns (info · board · moves) on wide screens */
+.play {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+/* Wrapping is not cosmetic here. In the wide layout this rail lives in a fixed 190px column
+   beside the board, and its buttons are `flex: 0 0 auto` — five of them are 240px and seven
+   are 340px, so without wrapping they do not shrink or clip, they simply paint outside the
+   column and straight over the board. */
+.match-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.match-actions[hidden] { display: none; }
+
+/* ---------- Move list (chess-style, absolute coordinates) ---------- */
+.moves {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  max-height: 240px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+}
+/* The named opening, between the panel's heading and the move list. It borrows the panel's
+   own surface rather than sitting on a card of its own: it is part of the move list's story,
+   not a separate object, and it is present for at most the first few moves of a game. */
+.opening {
+  padding: 10px 16px 12px;
+  box-shadow: inset 0 -1px 0 var(--line-soft);
+}
+.opening[hidden] { display: none; }
+.opening-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.opening-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.opening-src {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.opening-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.moves-head {
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.moves-list { flex: 1; overflow-y: auto; padding: 3px 0; }
+.moves-list:empty::after {
+  content: "No moves yet";
+  display: block;
+  padding: 18px 16px;
+  font-size: 13px;
+  color: var(--faint);
+  text-align: center;
+}
+.mv-row { display: grid; grid-template-columns: 36px 1fr 1fr; align-items: stretch; }
+.mv-row:nth-child(even) { background: color-mix(in srgb, var(--text) 3%, transparent); }
+/* 4-player: one column per seat, so a row holds a full clockwise round */
+.moves-list.four .mv-row { grid-template-columns: 34px repeat(4, 1fr); }
+.moves-list.four .mv-cell { padding: 7px 8px; gap: 5px; font-size: 12.5px; }
+.mv-no {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--faint); font-size: 12px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset -1px 0 0 var(--line-soft);
+}
+.mv-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mv-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+.mv-wall { width: 15px; height: 5px; border-radius: 2px; flex: 0 0 auto; }
+.mv-wall.v { width: 5px; height: 15px; }
+.mv-cell .mv-dot, .mv-cell .mv-wall { background: var(--pc); }
+.mv-empty { color: transparent; }
+
+/* right side column: move list, plus the tournament chat while playing */
+.side-right { width: min(560px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.side-right .moves, .side-right .game-chat { width: auto; }
+.game-chat { margin: 0; }
+.game-chat .chat-log { max-height: 150px; }
+.game-chat[hidden] { display: none; }
+.chat-head {
+  padding: 10px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.icon-btn {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--text);
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s var(--ease), box-shadow .18s var(--ease), color .18s var(--ease);
+}
+.icon-btn:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.icon-btn:active { transform: translateY(1px); }
+.forfeit-btn { color: var(--muted); font-size: 18px; }
+.forfeit-btn:hover { color: var(--danger); background: var(--danger-soft); box-shadow: inset 0 0 0 1px var(--danger); }
+
+/* The music toggle, in the bottom right corner of the game screen. Deliberately not an
+   .icon-btn: no surface, no border, no hover plate -- it is the one control here that is not
+   about the game, and it should read as part of the room rather than part of the rail. Faint
+   until the pointer finds it, and tinted when the music is actually playing.
+   Fixed, so it cannot push the board around on any layout; inside #game, so it is gone the
+   moment you leave the board. */
+.music-fab {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  opacity: .38;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .18s var(--ease), color .18s var(--ease);
+}
+.music-fab svg { width: 18px; height: 18px; display: block; overflow: visible; }
+.music-fab:hover { opacity: 1; color: var(--text); }
+.music-fab.on { color: var(--accent); opacity: .9; }
+
+/* Allume ou coupe ne doit PAS se lire a la couleur seule: la teinte d'accent contre le gris du
+   repos est exactement la distinction qu'une deuteranopie ou une protanopie perd. La barre oblique
+   porte donc l'etat, et la couleur ne fait que l'appuyer.
+   L'animation est le trait qui se trace: 24 unites de longueur (la diagonale fait 17*racine(2),
+   soit 24,0), masquees par un tiret de meme longueur que l'on decale. Coupe = trait entier,
+   allume = trait retire. Rien ne saute, et on voit dans quel sens on vient de basculer. */
+.music-fab .mf-slash {
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;            /* coupe par defaut: le bouton demarre eteint */
+  transition: stroke-dashoffset .26s var(--ease);
+}
+.music-fab .mf-slash-halo { stroke: var(--bg); stroke-width: 4.2; }
+.music-fab.on .mf-slash { stroke-dashoffset: 24; }   /* allume: la barre se retire */
+
+/* Quand tout le son est coupe depuis Appearance le bouton est inerte: la barre reste, sans
+   transition, pour qu'un etat desactive ne ressemble pas a un basculement en cours. */
+.music-fab:disabled .mf-slash { stroke-dashoffset: 0; transition: none; }
+.music-fab:disabled { opacity: .14; cursor: default; }
+/* Sur un telephone la ligne d'aide sous le plateau va jusqu'au bord droit, et selon l'ecran (la
+   partie contre Path, le plateau d'analyse) elle ne s'arrete pas a la meme hauteur. Le bouton se
+   range donc dans la marge du bas, sous elle, plus petit et plus au coin. Les tests de geometrie
+   verifient qu'il ne couvre ni cette ligne, ni la reserve de murs, ni le bouton de rotation. */
+/* Sur un telephone cette ligne d'aide va d'un bord a l'autre, et selon l'ecran elle s'arrete a
+   des hauteurs differentes -- parfois tout au fond, ou le bouton se trouve. Il n'y a donc pas de
+   marge ou se glisser: le coin se prend sur la ligne, qui rend une trentaine de pixels et perd au
+   pire ses derniers mots. Les tests de geometrie verifient que les deux ne se recouvrent plus, sur
+   le plateau d'analyse comme dans une partie. */
+@media (max-width: 760px) {
+  .music-fab {
+    left: max(4px, env(safe-area-inset-left));
+    bottom: max(4px, env(safe-area-inset-bottom));
+    width: 30px;
+    height: 30px;
+  }
+  .music-fab svg { width: 16px; height: 16px; }
+
+  /* Le bouton flotte desormais au-dessus de TOUS les ecrans et plus seulement du plateau, donc
+     il peut tomber sur un controle. Partout ou l'on peut faire defiler ce n'est qu'un instant:
+     on s'en ecarte. Le bas de page, lui, est un mur -- ce qui finit dessous y reste. Les ecrans
+     qui defilent se reservent donc sa hauteur en fin de page. Le plateau est exclu: sa mise en
+     page ne defile pas et lui garde deja ce coin. */
+  .sheet { padding-bottom: calc(18px + 40px + env(safe-area-inset-bottom)); }
+  #menu { padding-bottom: calc(40px + 40px + env(safe-area-inset-bottom)); }
+}
+
+.status {
+  /* `flex: 1` alone still lets the text set this element's intrinsic width, which the HUD then
+     reports upward as ITS minimum — so one long status line (the new "waiting for an opponent")
+     widened the whole game screen past the phone it was on. A zero base width makes the line
+     grow into whatever room is left and truncate when there is none, which is what the ellipsis
+     below was always for. */
+  flex: 1;
+  width: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .01em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Wall rails (opponent on top, you on the bottom) ---------- */
+.rail {
+  width: min(560px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  min-height: 46px;
+  transition: box-shadow .2s var(--ease), background .2s var(--ease);
+}
+.rail.active { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, var(--line)); }
+
+.rail-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.rail-top .rail-dot { background: var(--opp); }
+.rail-bottom .rail-dot { background: var(--me); }
+.rail-name { font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.rail-count {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 18px;
+}
+.rail-top .rail-count { color: var(--opp); }
+.rail-bottom .rail-count { color: var(--me); }
+/* The supply box is the target, so it needs a band with some height to it rather than the 9px
+   the tokens happen to be, and it owns the touch-action the drag needs. */
+.rail-walls { display: flex; align-items: center; gap: 5px; flex: 1; flex-wrap: wrap; min-height: 28px; }
+.rail-walls.grab { cursor: grab; touch-action: none; }
+.rail-walls.grab:hover .wtoken { transform: translateY(-2px); }
+.rail-clock {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: .02em;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text);
+  min-width: 58px;
+  text-align: center;
+}
+.rail.active .rail-clock { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.rail-clock.low { color: var(--danger); background: var(--danger-soft); }
+
+.wtoken {
+  width: 26px;
+  height: 9px;
+  border-radius: 3px;
+  pointer-events: none;
+  transition: transform .12s var(--spring);
+}
+/* picked up by a click: held out of the row until you place it or put it back */
+.wtoken.armed {
+  transform: translateY(-5px);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pc);
+}
+.wtoken.vert { width: 9px; height: 26px; }
+.wtoken { background: var(--pc); }
+
+/* 4-player scoreboard chips (shown in the top rail) */
+.rail-walls.p4-chips { gap: 6px 8px; }
+.p4-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.p4-chip .p4-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pc); flex: 0 0 auto; }
+.p4-chip.cur {
+  color: var(--text);
+  background: color-mix(in srgb, var(--pc) 16%, var(--surface-3));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 60%, var(--line));
+}
+
+.rotate-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .16s var(--ease), box-shadow .16s var(--ease);
+}
+.rotate-btn:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.rotate-btn[hidden] { display: none; }   /* display:inline-flex above otherwise overrode the hidden attribute (top button leaked into online opponents' rail) */
+.rotate-glyph { font-size: 15px; line-height: 1; color: var(--accent); }
+
+/* Une seule ligne, hauteur fixe: ce qui depasse se coupe proprement plutot que de passer a la
+   ligne sous un bord qui ne grandit pas. */
+.tray-hint { font-size: 11.5px; color: var(--faint); letter-spacing: .03em; height: 14px; }
+/* Le coin en bas a droite appartient au bouton musique sur un telephone, ou cette ligne va d'un
+   bord a l'autre: elle rend ces trente-huit pixels, ce qui repousse ses derniers mots sur une
+   deuxieme ligne que la hauteur fixe ne montre pas -- exactement ce qu'elle faisait deja du texte
+   qui ne tenait pas.
+   Deux choses a ne pas refaire ici. La regle est APRES celle du dessus parce qu'a specificite
+   egale c'est l'ordre qui tranche, et ecrite plus haut dans le fichier elle ne faisait rien. Et
+   pas de white-space:nowrap: la largeur de cette ligne vient de son texte (bloc dans une colonne
+   flex centree), donc sans retour a la ligne elle mesure 405 px sur un telephone de 390 et pousse
+   tout l'ecran de jeu hors de la fenetre -- en emportant le coin qu'elle vient de ceder. */
+@media (max-width: 760px) {
+  .tray-hint { padding-left: 38px; }
+}
+
+/* ---------- Board ---------- */
+.board-wrap {
+  position: relative;
+  padding: 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--line-soft);
+}
+
+/* coordinate frame: rank numbers down the left, file letters across the bottom.
+   --board-span-w / -h (set in JS = cells + gaps*0.22, per axis) make the board fit its space at
+   any size — the two sides are independent, so non-square boards get sized off both. */
+.board-frame {
+  --board-span-w: 10.76;
+  --board-span-h: 10.76;
+  /* the eval bar sits beside the board and the review scrubber below it, so both have to
+     come out of the board's budget or a phone-width board runs off the screen */
+  --side-reserve: 0px;
+  --vert-reserve: 250px;
+  /* Everything standing between the board and the edge of the window, which the budget has to
+     hand back or the board pushes the whole page sideways on a phone: #game's 16px padding
+     twice, .board-wrap's 12px twice, the rank strip (~14px), and an allowance for a scrollbar
+     that 100vw counts but you cannot draw on. */
+  --board-chrome: 88px;
+  --cell: max(18px, min(
+    clamp(26px, 8.4vmin, 56px),
+    calc((100vw - var(--board-chrome) - var(--side-reserve)) / var(--board-span-w)),
+    calc((100dvh - var(--vert-reserve)) / var(--board-span-h))   /* a tall board still has to fit the screen */
+  ));
+  --gap: calc(var(--cell) * 0.22);
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  justify-content: center;
+}
+.ranks {
+  grid-row: 1;
+  grid-column: 1;
+  display: grid;
+  grid-template-rows: var(--cell) repeat(8, var(--gap) var(--cell));
+  padding-right: 7px;
+}
+.board-frame > .board { grid-row: 1; grid-column: 2; }
+.files {
+  grid-row: 2;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: var(--cell) repeat(8, var(--gap) var(--cell));
+  padding-top: 5px;
+}
+.ranks span, .files span {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: var(--cell) repeat(8, var(--gap) var(--cell));
+  grid-template-rows: var(--cell) repeat(8, var(--gap) var(--cell));
+  gap: 0;
+}
+
+.cell {
+  background: var(--surface-3);
+  border-radius: var(--r-xs);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .12s var(--ease);
+}
+/* winning rows: solid tinted fill + a flat edge bar in the owner's colour */
+.cell.goal-top { box-shadow: inset 0 3px 0 var(--pc); }
+.cell.goal-bottom { box-shadow: inset 0 -3px 0 var(--pc); }
+.cell.goal-left { box-shadow: inset 3px 0 0 var(--pc); }
+.cell.goal-right { box-shadow: inset -3px 0 0 var(--pc); }
+.cell.goal-top, .cell.goal-bottom, .cell.goal-left, .cell.goal-right { background: color-mix(in srgb, var(--pc) 9%, var(--surface-3)); }
+/* king of the hill: the single centre cell everyone is racing. Ringed on all four sides rather
+   than barred on one, because no edge owns it — and neutral gray for the same reason as race. */
+.cell.goal-hill {
+  --pc: var(--muted);
+  background: color-mix(in srgb, var(--muted) 30%, var(--surface-3));
+  box-shadow: inset 0 0 0 3px var(--muted);
+}
+/* A target ring inside it: one cell on a big board has to carry the whole objective, and the
+   border alone reads as just another cell from across the room. Sized to stay clear of the move
+   dot in every state — the dot's footprint is 40.4% of the cell, 50.5% hovered and 56.6% as a
+   pawn-drop target, so the ring's inner edge sits at 60.6%. Its border scales for the same
+   reason the halo does: a fixed 2px would eat a tenth of the ring on a 15-wide board. */
+/* The ring and the move dot must be exactly concentric AND smoothly antialiased.
+   Concentric: two differently-sized boxes can't be relied on — flexbox, insets, or a translate of
+   half the element's own size all round each box to device pixels independently, so at the board's
+   fractional cell sizes (47.5px, 69.047px…) the two landed up to a pixel apart and the thin ring
+   visibly missed the dot. So both pseudo-elements take the *same* box: the whole cell, inset: 0,
+   no arithmetic left to round.
+   Smooth: the circle itself is a border-radius edge, which the compositor antialiases — a
+   radial-gradient hard stop does not, and comes out visibly stair-stepped. Each circle is then
+   sized by scaling that shared box, which keeps one common centre and skips pixel snapping.
+   Widths are pre-divided by the scale so they land on the intended size: 0.017 / 0.64 = 0.0266. */
+.cell.goal-hill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: max(1.5625px, calc(var(--cell) * 0.0266)) solid color-mix(in srgb, var(--muted) 45%, var(--text));
+  transform: scale(0.64);      /* ring outer diameter = 64% of the cell */
+}
+
+/* race: one finish line shared by both pawns, so it's neutral gray — a player colour here would
+   read as "that player's goal", which is exactly what race does away with */
+.cell.goal-shared {
+  --pc: var(--muted);
+  background: color-mix(in srgb, var(--muted) 26%, var(--surface-3));
+  box-shadow: inset 0 4px 0 var(--muted);
+}
+.cell.hole { background: none; box-shadow: none; pointer-events: none; }
+
+.cell.movable { cursor: pointer; }
+/* Same full-cell box as the hill ring above, so the two share one centre exactly, and the same
+   border-radius + scale so the edge is antialiased. The halo used to be a flat 5px box-shadow
+   while the dot was 32% of the cell, so on smaller boards it grew past the ring; its spread is
+   now a fraction of the cell, pre-divided by the scale (0.042 / 0.32 = 0.13125) so the dot still
+   sits in a 40.4% halo — 5px at the largest cells, exactly as it looked before. */
+.cell.movable::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 calc(var(--cell) * 0.13125) var(--accent-soft);
+  opacity: .9;
+  transform: scale(0.32);      /* dot diameter = 32% of the cell */
+  transition: transform .14s var(--spring);
+}
+.cell.movable:hover::after { transform: scale(0.4); }     /* 0.32 x 1.25, about the shared centre */
+
+/* ---- un coup prepare pendant le tour de l'adversaire ----
+   Ces cases ne sont pas jouables: le point doit donc etre reconnaissable d'un coup d'oeil et ne
+   pas se faire prendre pour une case ou l'on peut cliquer tout de suite. D'ou un contour creux
+   plutot qu'un point plein, et nettement plus discret -- il y en a jusqu'a cinq sur le plateau
+   pendant que l'autre reflechit, et ils ne doivent pas tirer l'oeil autant que les vrais. */
+/* Une case choisie n'est plus forcement une case atteignable (depuis la deuxieme, elle est
+   atteignable depuis la PRECEDENTE), donc les deux portent le meme anneau de base. */
+.cell.premovable, .cell.premove { cursor: pointer; }
+.cell.premovable::after, .cell.premove::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: max(1px, calc(var(--cell) * 0.03)) dashed var(--accent);
+  opacity: .34;
+  transform: scale(0.32);
+  transition: transform .14s var(--spring), opacity .14s linear;
+}
+.cell.premovable:hover::after { opacity: .7; transform: scale(0.4); }
+/* Celle qui est choisie: pleine, mais encore en pointille -- elle n'est pas jouee. */
+.cell.premove::after {
+  background: var(--accent-soft);
+  opacity: .95;
+  transform: scale(0.42);
+}
+/* Une sequence preparee a besoin d'un ordre: avec deux pas en attente, deux ronds identiques ne
+   disent pas par ou on passe. Le numero n'apparait qu'a partir de deux. */
+.cell.premove[data-pre-order]::before {
+  content: attr(data-pre-order);
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: max(9px, calc(var(--cell) * 0.2));
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  opacity: .9;
+  pointer-events: none;
+}
+/* Le mur prepare. Meme place et meme taille qu'un mur pose, en creux, pour qu'on lise ou il ira
+   sans le compter parmi ceux qui sont deja la. */
+.wall.premove {
+  background: transparent;
+  border: max(1px, calc(var(--cell) * 0.035)) dashed var(--pc, var(--accent));
+  opacity: .75;
+  cursor: pointer;
+}
+
+/* player colours: every coloured piece reads --pc, set by its seat/relationship class */
+.mine, .p0, .mv-me, .mv-p0 { --pc: var(--me); }
+.opp, .p1, .mv-opp, .mv-p1 { --pc: var(--opp); }
+.p2, .mv-p2 { --pc: var(--p2); }
+.p3, .mv-p3 { --pc: var(--p3); }
+
+/* A pawn is a flat token: solid ink, one darker ring pressed into it. It used to be a
+   shaded sphere with a specular highlight, which was the only thing on the board pretending
+   to be a physical object — everything else is printed, and now so is this. */
+.pawn {
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+  background: var(--pc);
+  box-shadow: inset 0 0 0 max(2px, calc(var(--cell) * 0.055)) color-mix(in srgb, var(--pc) 52%, var(--shade));
+}
+.pawn.draggable { cursor: grab; touch-action: none; }
+.pawn.draggable:hover { transform: scale(1.06); }
+.pawn.lifted { opacity: .35; }
+.pawn-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 70;
+}
+/* highlight the legal cell a dragged pawn is hovering */
+.cell.drop { box-shadow: inset 0 0 0 2px var(--accent); }
+.cell.drop::after { transform: scale(0.448); }            /* 0.32 x 1.4 */
+
+/* placed walls — flat, coloured by who placed them */
+.wall {
+  position: relative;
+  z-index: 2;
+  /* Un rayon FIXE devient une pastille des que le mur est mince. L'epaisseur d'un mur est --gap,
+     soit 22 % d'une case: sur un telephone cela fait six ou sept pixels, et 3 px de rayon a chaque
+     coin arrondissait les bouts en entier. Le rayon est donc plafonne par l'epaisseur -- le meme
+     coin net sur un grand ecran, et un coin, non une pastille, sur un petit. */
+  border-radius: min(var(--r-wall), calc(var(--gap) * 0.28));
+}
+.wall { background: var(--pc); }
+
+/* wall drop junctions — live only during a drag */
+.wjunction {
+  position: relative;
+  z-index: 3;
+  place-self: center;
+  width: calc(var(--gap) + var(--cell) * 0.55);
+  height: calc(var(--gap) + var(--cell) * 0.55);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Appearance > Walls = Hover: les jonctions repondent au pointeur sans qu'on ait pris un mur.
+   Elles restent invisibles (c'est l'apercu du mur qui parle) et plus petites que sous .placing,
+   parce qu'a pleine taille elles mordent le coin des cases ou l'on clique pour avancer -- un clic
+   destine au pion y deviendrait un mur. */
+.board.hoverwall:not(.placing):not(.setup) .wjunction {
+  pointer-events: auto;
+  width: calc(var(--gap) + var(--cell) * 0.24);
+  height: calc(var(--gap) + var(--cell) * 0.24);
+}
+.board.placing .wjunction, .board.setup .wjunction { opacity: 1; pointer-events: auto; }
+.board.placing .wjunction::after, .board.setup .wjunction::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .55;
+}
+
+.preview { z-index: 4; border-radius: 4px; pointer-events: none; opacity: .9; }
+.preview.ok { background: var(--pc); }
+.preview.bad { background: var(--danger); opacity: .85; }
+
+.drag-ghost {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  border-radius: 3px;
+  box-shadow: var(--lift);
+  opacity: .96;
+  pointer-events: none;
+  z-index: 70;
+}
+.drag-ghost { background: var(--pc); }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: var(--scrim);
+  z-index: 50;
+}
+.overlay.is-active { display: flex; animation: fade .18s var(--ease); }
+.overlay-card {
+  width: min(420px, 100%);
+  background: var(--surface-2);
+  border-radius: var(--r-xl);
+  padding: 30px 26px;
+  text-align: center;
+  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--line);
+  animation: pop .22s var(--spring);
+}
+.overlay-card h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 800; letter-spacing: -0.03em;
+}
+#win-title { margin: 0 0 6px; font-size: 36px; letter-spacing: -0.04em; }
+.win-sub { margin: 0 0 22px; color: var(--muted); }
+.overlay-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  border: none;
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  padding: 12px 18px;
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .18s var(--spring), box-shadow .18s var(--ease), background .18s var(--ease);
+}
+.btn:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-accent);
+}
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
+.btn.ghost { background: none; box-shadow: none; color: var(--muted); }
+.btn.ghost:hover { background: var(--surface); color: var(--text); }
+
+/* square icon action buttons (rematch accept / deny) */
+.icon-action { min-width: 60px; padding: 13px 0; font-size: 20px; line-height: 1; }
+.btn.ghost.icon-action { box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost.icon-action:hover { color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); background: var(--danger-soft); }
+
+/* ---------- Play vs Computer: a screen, not a popup ---------- */
+.setup-panel { width: min(560px, 100%); gap: 20px; }
+/* capped, so opening the modifiers to the side widens the settings and not the bots */
+.bot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 620px; margin: 0 auto; }
+.bot-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 16px 12px 14px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .18s var(--spring), box-shadow .18s var(--ease), background .18s var(--ease);
+}
+.bot-card:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.bot-card.is-sel { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--accent); }
+.bot-face {
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--muted);
+  transition: color .18s var(--ease), background .18s var(--ease);
+}
+.bot-card.is-sel .bot-face { color: var(--accent); background: var(--accent-soft); }
+.bot-face svg { width: 26px; height: 26px; }
+.bot-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.bot-sub { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.bot-rec { margin-top: 5px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--faint); }
+.bot-card.is-sel .bot-rec { color: var(--muted); }
+/* narrow: the three cards become three rows, face | name over blurb | record */
+@media (max-width: 540px) {
+  .bot-grid { grid-template-columns: 1fr; gap: 7px; }
+  .bot-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "face name rec" "face sub rec";
+    align-items: center;
+    gap: 1px 13px;
+    padding: 11px 14px;
+    text-align: left;
+  }
+  .bot-face { grid-area: face; width: 40px; height: 40px; margin-bottom: 0; }
+  .bot-name { grid-area: name; align-self: end; }
+  .bot-sub { grid-area: sub; align-self: start; }
+  .bot-rec { grid-area: rec; margin-top: 0; }
+}
+
+.how-card { text-align: left; }
+.how-card h2 { text-align: center; }
+.how-list { margin: 0 0 22px; padding-left: 20px; line-height: 1.65; color: var(--text); }
+.how-list li { margin-bottom: 6px; }
+.how-list li::marker { color: var(--accent); }
+.how-list strong { color: var(--accent); font-weight: 600; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px var(--line);
+  color: var(--text);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Wide screens: use the sides (info left, board centre, moves right) ---------- */
+@media (min-width: 1140px) {
+  .hud { width: min(1080px, 100%); }
+  /* board fills the viewport height — bounded by the width left between the side columns,
+     and a sane cap — so it never overflows. A 9-cell + 8-gap side spans cell*10.8.
+     Set on the frame so the rank/file labels inherit the same cell/gap and stay aligned. */
+  .board-frame {
+    --cell: min(calc((100dvh - 170px) / var(--board-span-h)), calc((100vw - 530px - var(--side-reserve)) / var(--board-span-w)), 120px);
+    --gap: calc(var(--cell) * 0.22);
+  }
+  .play {
+    display: grid;
+    width: auto;
+    grid-template-columns: 190px max-content 230px;
+    grid-template-rows: auto 1fr auto auto auto;
+    grid-template-areas:
+      "rtop  board moves"
+      "fill  board moves"
+      "ract  board moves"
+      "rbot  board moves"
+      ".     rnav  moves";
+    align-items: start;
+    justify-content: center;
+    gap: 14px;
+  }
+  #rail-top { grid-area: rtop; }
+  .board-wrap { grid-area: board; align-self: center; }
+  #tray { grid-area: rbot; align-self: end; }
+  /* Above the wall supply, not below it: the buttons are things you do to the game, the tray
+     under them is the game itself, and the two were the wrong way round. align-self:end keeps
+     the pair sitting together at the foot of the column. */
+  #match-actions { grid-area: ract; align-self: end; justify-content: flex-start; margin-bottom: 2px; }
+  /* The analysis board shows five of these and the column is 190px wide, so at the default
+     40px on a 10px gap they wrap 4 + 1 and the fifth looks dropped. 32px on a 6px gap is
+     184px: one row, and still a mouse target -- this block is the pointer layout only, and the
+     narrow layout has its own 34px rule for the rail once it rides in the hud. */
+  #match-actions { gap: 6px; }
+  #match-actions .icon-btn { width: 32px; height: 32px; font-size: 17px; }
+  #match-actions .icon-btn svg { width: 16px; height: 16px; }
+  /* The "fill" area is the empty stretch between the two wall boxes; it was already in the
+     template, holding the rails apart, with nothing in it. */
+  /* By id, like #rail-top and #tray beside it: the base rule that keeps this hidden is further
+     down the file than this block, and a bare class here would simply lose to it. */
+  #lesson-line {
+    grid-area: fill; display: block; width: 190px; align-self: start;
+    padding: 13px 15px;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line-soft);
+  }
+  #lesson-line[hidden] { display: none; }
+  /* the review scrubber gets its own row under the board, and the board gives back the
+     height it takes so nothing overflows the viewport */
+  /* The scrubber belongs under the BOARD, not under the board plus the rail beside it —
+     spanning both columns put it 120px to the left of the thing it scrubs. */
+  #rv-nav, .tb-bar { grid-area: rnav; justify-self: center; }
+  #game.reviewing .board-frame {
+    --cell: min(calc((100dvh - 232px) / var(--board-span-h)), calc((100vw - 580px - var(--side-reserve)) / var(--board-span-w)), 120px);
+  }
+  /* a live game gives back the same height for the same bar; the side column is unchanged,
+     so only the vertical term moves */
+  #game.scrubbing .board-frame {
+    --cell: min(calc((100dvh - 232px) / var(--board-span-h)), calc((100vw - 530px - var(--side-reserve)) / var(--board-span-w)), 120px);
+  }
+  #game.reviewing .side-right { width: 272px; max-height: calc(100dvh - 212px); }
+  /* The side column stretches to the grid, and the move list inside it is flex:1 with no
+     max-height — which is circular once a 60-move game is loaded at once: the list grows,
+     the row grows with it, and the board gets pushed off the screen. Bounding the column to
+     the viewport gives the flex child something definite to divide, so the list scrolls. */
+  /* the chip rides in the column in this layout, so it takes the column's width */
+  .side-right > .room-chip { width: 100%; justify-content: center; padding: 8px 10px; flex: 0 0 auto; }
+  .side-right {
+    grid-area: moves; align-self: stretch; width: 230px;
+    max-height: calc(100dvh - 150px);
+    min-height: 0;
+  }
+  .review { flex: 0 0 auto; }
+  .moves { flex: 1 1 auto; min-height: 120px; max-height: none; }
+
+  /* rails turn into tall side cards */
+  .rail {
+    width: 190px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-content: start;
+    gap: 10px 8px;
+    padding: 13px 15px;
+    min-height: 0;
+  }
+  .rail-dot { grid-row: 1; grid-column: 1; align-self: center; }
+  .rail-name { grid-row: 1; grid-column: 2; }
+  .rail-clock { grid-row: 1; grid-column: 3; min-width: 0; }
+  .rail-count { grid-row: 2; grid-column: 1 / -1; text-align: left; }
+  .rail-count::before { content: "Walls left · "; color: var(--faint); font-weight: 600; }
+  .rail-top .rail-count::before, .rail-bottom .rail-count::before { color: var(--faint); }
+  .rail-walls { grid-row: 3; grid-column: 1 / -1; flex: 0 0 auto; }
+  #rotate-btn, #rotate-btn-top { grid-row: 4; grid-column: 1 / -1; justify-content: center; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: scale(.95) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* ============================================================
+   Engine analysis — eval bar, best-move hint, move verdicts
+   ============================================================ */
+
+/* the bar stands beside the board, inside the same panel, and is always drawn from the
+   viewer's own side: the fill grows from the bottom as the near player's chances grow */
+.board-wrap { display: flex; align-items: stretch; gap: 10px; }
+.evalbar { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px; flex: 0 0 auto; }
+.evalbar[hidden] { display: none; }
+.evalbar-track {
+  position: relative;
+  flex: 1 1 auto;
+  width: 10px;
+  border-radius: 999px;
+  background: var(--opp);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.evalbar-fill {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 50%;
+  background: var(--me);
+  transition: height .4s var(--ease);
+}
+/* a proven win snaps the bar instead of easing it, so "decided" reads differently from "ahead" */
+.evalbar.proven .evalbar-fill { transition: height .2s var(--ease); }
+.evalbar-num {
+  font-size: 10px; font-weight: 700; letter-spacing: .02em;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+  min-height: 13px;
+}
+
+/* Verdict palette — one walk from green through parchment to clay, in the same chalky
+   register as the rest of the page. Best shares the page's green exactly, so "Path agrees"
+   and "Path's move" are unmistakably the same idea. */
+:root {
+  --v-brilliant: #5fb6a0;
+  --v-best:      #7fb069;
+  --v-excellent: #94b36a;
+  --v-good:      #93a088;
+  --v-book:      #a08a6a;
+  --v-inaccuracy:#d9b04f;
+  --v-mistake:   #d08a4e;
+  --v-blunder:   #cc5b45;
+  --v-miss:      #c1705e;
+}
+
+.analysis {
+  width: auto;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+}
+.analysis[hidden] { display: none; }
+.analysis-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--faint);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.eng-depth { letter-spacing: .04em; text-transform: none; font-weight: 600; color: var(--faint); }
+.eng-body { padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.eng-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.eng-label { font-size: 12px; color: var(--muted); }
+.eng-score { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.eng-best {
+  font: inherit; font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border: 0; border-radius: var(--r-xs);
+  background: var(--surface-3); color: var(--good);
+  cursor: pointer; transition: background .15s var(--ease);
+}
+.eng-best:hover { background: var(--surface-2); }
+.eng-best:disabled { color: var(--faint); cursor: default; }
+
+.eng-verdict {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px;
+  padding: 8px 10px; border-radius: var(--r-xs);
+  background: var(--surface-2);
+  font-size: 13px; font-weight: 700;
+}
+.eng-verdict[hidden] { display: none; }
+.eng-verdict .vd-name { color: var(--vc, var(--text)); }
+.eng-verdict .vd-note { font-weight: 500; color: var(--muted); font-size: 12px; }
+
+.eng-acc { display: flex; gap: 14px; font-size: 12px; color: var(--muted); }
+.eng-acc[hidden] { display: none; }
+.eng-acc b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* the little square that marks a move's quality, in the move list */
+.mv-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; margin-left: 4px;
+  border-radius: 4px; flex: 0 0 auto;
+  background: var(--vc, var(--muted));
+  color: var(--on-accent); font-size: 9px; font-weight: 800; line-height: 1;
+}
+
+/* ---- a move drawn on the board: an arrow for a pawn, a ghost for a wall ---- */
+/* the layer sits inside .board so it inherits the 180° flip for the far seat */
+.board { position: relative; }
+.board-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+/* Path's move is green wherever it is drawn — on the live board and in review — because
+   green means "correct" everywhere else on the page too. Flat stroke, no glow behind it. */
+.arrow line { stroke: var(--ac, var(--good)); }
+.arrow polygon { fill: var(--ac, var(--good)); }
+.arrow { opacity: .95; }
+.arrow.best { --ac: var(--good); }
+.arrow.played { --ac: var(--vc, var(--muted)); opacity: .96; }
+.arrow.faded { opacity: .38; }
+
+/* The verdict for the move just played, sitting on the move itself. It is a grid item on
+   the board, so it follows the squares when the board resizes; the translate then pulls it
+   onto the corner or the wall end it is marking, and --mark-spin turns the glyph back up
+   the right way when the board is flipped for the far seat. */
+.mv-mark {
+  z-index: 7;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px;
+  border-radius: 6px;
+  background: var(--vc, var(--muted));
+  color: var(--on-accent);
+  font-size: 10px; font-weight: 800; line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
+  white-space: nowrap;
+  --mark-x: 0%; --mark-y: 0%; --mark-spin: rotate(0deg);
+  transform: translate(var(--mark-x), var(--mark-y)) var(--mark-spin);
+}
+.mv-mark.at-start  { justify-self: start;  --mark-x: -50%; }
+.mv-mark.at-end    { justify-self: end;    --mark-x: 50%; }
+.mv-mark.at-centre { justify-self: center; }
+.mv-mark.at-top    { align-self: start;    --mark-y: -50%; }
+.mv-mark.at-middle { align-self: center; }
+
+.hint-wall {
+  z-index: 5;
+  border-radius: 3px;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--ac, var(--good)) 42%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ac, var(--good));
+}
+.hint-wall.best { --ac: var(--good); }
+.hint-wall.played { --ac: var(--vc, var(--muted)); }
+.hint-wall.faded { opacity: .45; }
+
+/* a ring on a cell — used by review to mark the square you guessed */
+.cell.engine-best::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: max(2px, calc(var(--cell) * 0.047)) dashed var(--good);
+  transform: scale(0.78);
+  opacity: .95;
+  pointer-events: none;
+}
+
+.eng-brand {
+  color: var(--good);
+  letter-spacing: .18em;
+}
+
+/* Wide and landscape: the modifiers stop being a dropdown under the settings and become
+   a panel beside them. There is room sideways and none downwards, and a modified game is
+   exactly when you want to see every switch at once. Portrait and phones keep the
+   dropdown — stacking is the only thing that fits there. */
+@media (min-width: 900px) and (orientation: landscape) {
+  /* A grid rather than a row of flex items, because a grid column can be animated from
+     nothing to its full width and a flex-direction cannot: switching direction is what made
+     the page jump when the modifiers closed. */
+  .settings-host:has(.mods) {
+    display: grid;
+    grid-template-columns: minmax(0, 356px) 0fr;
+    justify-content: center;
+    align-items: start;
+    gap: 0;
+    transition: grid-template-columns .28s var(--ease), gap .28s var(--ease);
+  }
+  .settings-host:has(.mods:not([hidden])) {
+    grid-template-columns: minmax(0, 356px) minmax(0, 430px);
+    gap: 26px;
+  }
+  .settings-host:has(.mods) .set-core { width: auto; }
+  .settings-host:has(.mods) .mods { max-width: 430px; min-width: 0; }
+  /* the summary is a heading here, not a control */
+  .settings-host:has(.mods) .mods-summary { cursor: default; }
+  .settings-host:has(.mods) .mods-summary::after { content: ""; }
+  /* and the container has to make room for the second column, over the same time */
+  .setup-panel, .overlay-card, .tcard { transition: width .28s var(--ease); }
+  .setup-panel:has(.mods:not([hidden])) { width: min(900px, 100%); }
+  .overlay-card:has(.mods:not([hidden])) { width: min(880px, 100%); }
+  .tcard:has(.mods:not([hidden])) { width: min(880px, 100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .settings-host:has(.mods), .setup-panel, .overlay-card, .tcard { transition: none; }
+  }
+}
+
+/* the action rail, when it is riding in the hud on a narrow screen */
+.hud #match-actions { margin-left: auto; gap: 6px; flex: 0 0 auto; }
+.hud #match-actions .icon-btn { width: 34px; height: 34px; }
+.hud:has(#match-actions) .status { text-align: left; padding-left: 4px; }
+
+@media (max-width: 720px) {
+  .evalbar { width: 18px; }
+  .evalbar-track { width: 8px; }
+}
+
+/* ============================================================
+   Game review
+   ============================================================ */
+
+.review {
+  width: auto;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+}
+.review[hidden] { display: none; }
+.rv-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+/* win probability across the whole game — also a scrubber */
+.rv-graph {
+  display: block;
+  width: 100%;
+  height: 76px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  cursor: crosshair;
+}
+
+.rv-verdict {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--vc, var(--muted));
+  font-size: 13px; font-weight: 700;
+}
+.rv-verdict[hidden] { display: none; }
+.rv-verdict .vd-name { color: var(--vc, var(--text)); }
+.rv-verdict .vd-note { font-weight: 500; color: var(--muted); font-size: 12px; }
+
+/* The opening the game is in, named for as long as it lasts. Quieter than the verdict box above
+   it: it labels the whole game, not the one move, so it must not compete with it. */
+.rv-opening {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px;
+  padding: 7px 11px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  box-shadow: inset 2px 0 0 var(--v-book, var(--accent));
+}
+.rv-opening[hidden] { display: none; }
+.rv-op-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.rv-op-note { font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
+
+.rv-acc { display: flex; gap: 8px; }
+.rv-acc[hidden] { display: none; }
+.rv-acc-item {
+  flex: 1 1 0;
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  font-size: 12px; color: var(--muted);
+  min-width: 0;
+}
+.rv-acc-item i { width: 7px; height: 7px; border-radius: 50%; background: var(--opp); flex: 0 0 auto; }
+.rv-acc-item.me i { background: var(--me); }
+.rv-acc-item b { margin-left: auto; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.rv-tools { display: flex; gap: 8px; }
+.rv-toggle {
+  flex: 1 1 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 10px;
+  border: 0; border-radius: var(--r-xs);
+  background: var(--surface-2);
+  color: var(--muted);
+  font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease);
+}
+.rv-toggle .ic { display: inline-flex; width: 15px; height: 15px; }
+.rv-toggle .ic svg { width: 100%; height: 100%; }
+.rv-toggle:hover:not(:disabled) { background: var(--surface-3); color: var(--text); }
+.rv-toggle.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rv-toggle:disabled { opacity: .45; cursor: default; }
+
+/* move navigation under the board */
+.rv-nav {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+.rv-nav[hidden] { display: none; }
+.rv-count {
+  min-width: 72px; text-align: center;
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rv-nav .icon-btn:disabled { opacity: .3; cursor: default; }
+
+/* icon buttons hold SVGs now, not glyphs */
+.icon-btn svg { width: 17px; height: 17px; display: block; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+/* move list entries become a timeline you can scrub */
+/* A history row and its export control sit side by side: the row is a button, so the
+   export cannot be nested inside it. The wrapper carries the row's shape and the row keeps
+   its own hover, so the two still read as one thing. */
+.history-item { display: flex; align-items: stretch; gap: 4px; }
+.history-item > .history-row { flex: 1 1 auto; min-width: 0; }
+.h-export {
+  flex: 0 0 auto; width: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line-soft); border-radius: var(--r-xs);
+  background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.h-export svg { width: 17px; height: 17px; }
+.h-export:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.history-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+.mv-cell.jump { cursor: pointer; border-radius: var(--r-xs); }
+.mv-cell.jump:hover { background: var(--surface-2); }
+.mv-cell.current { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+
+.btn.ghost { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { color: var(--text); background: var(--surface-2); }
+
+@media (max-width: 720px) {
+  .rv-tools { flex-direction: column; }
+  .rv-graph { height: 62px; }
+}
+
+/* ============================================================
+   Game history
+   ============================================================ */
+
+.history-panel { width: min(640px, 100%); }
+.history-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; max-height: 60vh; overflow-y: auto; }
+.history-empty { color: var(--faint); font-size: 13px; text-align: center; padding: 22px 0; margin: 0; }
+
+.history-row {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 0; border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit; text-align: left;
+  cursor: pointer;
+  transition: background .15s var(--ease);
+}
+.history-row:hover { background: var(--surface-3); }
+.h-res {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border-radius: var(--r-xs);
+  font-size: 11px; font-weight: 800;
+  background: var(--surface-3); color: var(--muted);
+}
+.h-res.win { background: color-mix(in srgb, var(--v-best) 24%, transparent); color: var(--v-best); }
+.h-res.loss { background: color-mix(in srgb, var(--danger) 22%, transparent); color: var(--danger); }
+.h-mid { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.h-who { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-meta { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h-when { flex: 0 0 auto; font-size: 11px; color: var(--faint); }
+
+.danger-link { color: var(--danger); }
+
+@media (max-width: 560px) {
+  .h-when { display: none; }
+}
+
+/* space the board has to give back when the eval bar or the move scrubber are on screen.
+   The scrubber is the same bar in a live game as in review, so it costs the same either way. */
+#game.has-eval .board-frame { --side-reserve: 46px; }
+#game.reviewing .board-frame,
+#game.scrubbing .board-frame { --vert-reserve: 322px; }
+/* the rank strip and the board panel's own padding used to be paid for here, with a bigger
+   reserve on phones; --board-chrome now hands them back on every screen, so the bar only
+   has to buy its own width. */
+
+/* ============================================================
+   Menu — the board IS the menu
+   ------------------------------------------------------------
+   Not a list of buttons over a picture of a board: a real one. The grid uses the
+   same cell/gap tracks the game does, every mode is a tile standing on cells, and
+   the walls sit in the gaps between them exactly where a played wall would. JS does
+   the placement from each tile's data-at="row,col,rowSpan,colSpan".
+   ============================================================ */
+
+#menu {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3.4vh, 30px);
+  padding: 28px 20px 40px;
+  text-align: center;
+}
+
+.menu-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 920px;
+}
+.menu-tools { display: flex; align-items: flex-end; gap: 16px; }
+.menu-bar .name-field { align-items: flex-end; margin-top: 0; width: min(190px, 46vw); }
+.menu-bar .name-field .text-input { text-align: right; }
+
+/* three states, and they look like what they mean: an empty cell, a half-inked one,
+   a filled one. No sun, no moon. */
+.theme-seg { display: flex; gap: 3px; }
+.th-btn {
+  display: grid; place-items: center;
+  width: 30px; height: 30px;
+  padding: 0; border: 0;
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--faint);
+  cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.th-btn svg { width: 15px; height: 15px; display: block; }
+.th-btn:hover { color: var(--muted); background: var(--surface-2); }
+.th-btn.on { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+
+/* ---------- the board ---------- */
+.board-menu {
+  --cell: clamp(50px, 7.4vw, 88px);
+  --gap: calc(var(--cell) * 0.16);
+  display: grid;
+  gap: 0;
+  width: max-content;
+  max-width: 100%;
+  padding: var(--gap);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  animation: rise .5s var(--ease) both;
+}
+/* the empty squares the tiles stand on */
+.bm-cell { background: var(--surface-3); border-radius: var(--r-xs); }
+/* walls, in the gaps, coloured by whose they are */
+.bm-wall { border-radius: var(--r-wall); background: var(--pc, var(--muted)); z-index: 1; }
+.bm-wall.mine { --pc: var(--me); }
+.bm-wall.opp { --pc: var(--opp); }
+
+.bm-tile {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background .15s var(--ease), box-shadow .15s var(--ease);
+}
+/* a hovered tile lights its leading edge, the way a goal row does */
+.bm-tile:not(:disabled):hover {
+  background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line), inset 4px 0 0 var(--accent);
+}
+.bm-tile:not(:disabled):active { box-shadow: inset 0 0 0 1px var(--accent), inset 4px 0 0 var(--accent); }
+.bm-ic { display: block; color: var(--muted); margin-bottom: 4px; }
+.bm-ic svg { width: 20px; height: 20px; display: block; }
+.bm-name {
+  font-size: 14px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.bm-sub { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+/* The meta line is taken out of the flow. In the flow it made four stacked lines out of a
+   tile one cell tall, and `overflow: hidden` then cut the name off the top — which is what
+   "the game history text is hidden behind the n games line" was. There is always room to
+   the right on a five-cell tile. */
+.bm-meta {
+  position: absolute;
+  right: 13px; bottom: 11px;
+  margin: 0;
+  font-size: 11px; font-weight: 700; color: var(--faint);
+}
+.bm-meta:empty { display: none; }
+.bm-meta.win { color: var(--good); }
+.bm-meta.loss { color: var(--danger); }
+
+/* the one thing you came here to do */
+.bm-hero { background: var(--accent); box-shadow: none; color: var(--on-accent); gap: 3px; }
+.bm-hero .bm-ic { color: var(--on-accent); opacity: .8; margin-bottom: 10px; }
+.bm-hero .bm-ic svg { width: 30px; height: 30px; }
+.bm-hero .bm-name { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: -0.035em; }
+.bm-hero .bm-sub { color: var(--on-accent); opacity: .72; font-size: 12.5px; }
+.bm-hero:not(:disabled):hover { background: var(--accent-deep); box-shadow: none; }
+.bm-hero:not(:disabled):active { box-shadow: none; }
+
+/* Nothing is standing on these squares yet, so they are drawn as bare board — same fill as
+   an empty cell, no edge. A mode that doesn't exist looks like a space waiting for one. */
+.bm-soon { cursor: default; background: var(--surface-3); box-shadow: none; }
+.bm-soon .bm-ic { color: var(--line); }
+.bm-soon .bm-name { font-weight: 600; color: var(--muted); }
+.bm-soon .bm-sub { color: var(--faint); }
+.bm-soon .soon { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.bm-tile .soon { position: absolute; top: 9px; right: 10px; }
+
+/* quick join is a tile you type into rather than press */
+.bm-join {
+  cursor: default;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px 10px;
+}
+.bm-join:hover { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.bm-join .bm-ic { grid-row: 1 / 3; margin: 0; }
+.bm-join .bm-name { grid-column: 2; }
+.bm-joinrow { grid-column: 2; display: flex; gap: 5px; }
+.bm-join .qj-code { flex: 1 1 auto; min-width: 0; height: 32px; padding: 0 8px; font-size: 14px; letter-spacing: .14em; }
+.bm-join .qj-go { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+.menu-foot { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 58ch; }
+.menu-tagline { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+
+/* Narrow: a board of nine columns stops being readable long before the screen runs out,
+   so below this the tiles become a plain stack and the cells and walls step aside. */
+@media (max-width: 820px) {
+  .board-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    max-width: 460px;
+    padding: 8px;
+  }
+  .bm-cell, .bm-wall { display: none; }
+  /* Les murs du plateau disparaissent avec la grille, mais le menu reste un plateau: ils reviennent
+     en separateurs entre les trois groupes de la pile -- jouer hors ligne, jouer en ligne, le reste.
+     Meme rayon et memes couleurs que les vrais murs, et ils ne traversent pas toute la largeur,
+     parce qu'un mur de Quoridor couvre deux cases sur neuf et jamais la rangee entiere. Les deux
+     sont decales de cotes opposes, comme deux murs poses par les deux joueurs. */
+  .bm-tile.bm-sep { margin-top: 22px; }
+  .bm-tile.bm-sep::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    height: 6px;
+    width: 42%;
+    border-radius: var(--r-wall);
+    background: var(--pc);
+  }
+  .bm-tile.bm-sep[data-mode="friend"]::before { left: 8%; --pc: var(--me); }
+  .bm-tile.bm-sep[data-mode="history"]::before { right: 8%; --pc: var(--opp); }
+  .bm-tile { min-height: 60px; padding: 11px 14px; }
+  .bm-tile[data-at] { grid-row: auto !important; grid-column: auto !important; }
+  .bm-ic { position: absolute; top: 12px; right: 12px; margin: 0; }
+  /* stacked, the tile's icon corner is where the Join button lands, so it steps aside */
+  .bm-join .bm-ic { display: none; }
+  .bm-join { grid-template-columns: minmax(0, 1fr); }
+  .bm-hero .bm-ic { top: 14px; right: 14px; }
+  .bm-hero .bm-name { font-size: 21px; }
+  .bm-tile .soon { top: auto; bottom: 11px; right: 12px; }
+  .menu-bar { justify-content: center; }
+  .menu-bar .name-field { align-items: center; }
+  .menu-bar .name-field .text-input { text-align: center; }
+}
+
+/* ---------- Standard vs Custom: the split every setup surface leads with ---------- */
+.set-core { display: flex; flex-direction: column; align-items: center; gap: 11px; width: 100%; }
+.variant-tabs { width: 100%; max-width: 360px; }
+.variant-tabs .seg-btn { flex: 1 1 0; }
+.variant-note { max-width: 360px; font-size: 11.5px; line-height: 1.45; color: var(--faint); text-align: center; }
+.mods[hidden] { display: none; }   /* the .mods rule would otherwise beat the attribute */
+
+/* ---------- setting up a friend room ---------- */
+.make-block { display: flex; flex-direction: column; align-items: center; gap: 13px; width: 100%; }
+.make-title { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.make-lead { margin: -4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.make-summary { font-size: 12px; font-weight: 600; color: var(--accent); }
+
+/* quick join's code box and button, now that the tile itself is a board square */
+.qj-code::placeholder { letter-spacing: .1em; }
+
+/* ---------- what am I joining? ---------- */
+.jp-card { text-align: center; }
+.jp-card h2 { margin-bottom: 14px; }
+.jp-vs { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.jp-side { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.jp-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+.jp-dot.me { background: var(--me); box-shadow: 0 0 0 4px var(--me-soft); }
+.jp-dot.opp { background: var(--opp); box-shadow: 0 0 0 4px var(--opp-soft); }
+.jp-who { font-size: 15px; font-weight: 700; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jp-x { font-size: 10.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.jp-tag {
+  display: inline-block;   /* the card centres its text, so the pill hugs its label */
+  margin: 13px auto 4px;
+  padding: 4px 10px;
+  border-radius: var(--r-xs);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--surface-3); color: var(--muted);
+}
+/* the exception gets the ink, not the norm: a standard game is stamped quietly, a
+   modified one in brass, so the thing worth noticing is the thing that stands out */
+.jp-tag.custom { background: var(--accent-soft); color: var(--accent); }
+.jp-card .setup-block { align-items: center; }
+
+/* ============================================================
+   The machine voice
+   ------------------------------------------------------------
+   Clocks, room codes, move notation, evaluations, accuracies: everything the
+   game measures rather than says. Space Mono is what Space Grotesk was drawn
+   from, so the two sit together without being introduced.
+   ============================================================ */
+.room-chip-code,
+.rail-clock,
+.code-input,
+.qj-code,
+.eng-score,
+.evalbar-num,
+.mv-cell,
+.mv-num,
+.t-score,
+.version,
+.eng-acc b,
+.rv-acc-item b,
+.set-value,
+.num-input {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mv-cell { font-size: 12.5px; letter-spacing: -0.01em; }
+.rail-clock { letter-spacing: -0.02em; }
+
+/* ============================================================
+   Appearance — pawns and board
+   ------------------------------------------------------------
+   Both axes have to stay clear of the goal rows, which carry their own fill in
+   the owner's colour: a board style that painted over those would take away the
+   one thing telling you which end you are running to. Hence :not([class*="goal"])
+   on every board rule — goal squares keep their own look under all four.
+   ============================================================ */
+
+/* ---------- pawns ---------- */
+/* token (default) is a solid disc with a darker ring pressed into it */
+:root[data-pawn="solid"] .pawn { box-shadow: none; }
+:root[data-pawn="ring"] .pawn {
+  background: transparent;
+  box-shadow: inset 0 0 0 max(3px, calc(var(--cell) * 0.1)) var(--pc);
+}
+/* A flat pixel radius is a different shape at every board size. --r-sm is 9px under the round
+   theme, and a phone's pawn is about 18px across: 9px of corner on an 18px square is a circle,
+   which is how the square pawn stopped being square on a phone. Capping it against the pawn's
+   own width keeps the desktop look (9px wins on a big board) and keeps the corner proportional
+   when the board shrinks. */
+:root[data-pawn="block"] .pawn {
+  border-radius: min(var(--r-sm), 16%);
+  width: 62%;
+  height: 62%;
+}
+/* the drag ghost and the menu board have to agree with whatever is on the board */
+:root[data-pawn="block"] .pawn-ghost .pawn { border-radius: min(var(--r-sm), 16%); }
+
+/* ---------- board ---------- */
+:root[data-board="checker"] .cell[data-p="1"]:not([class*="goal"]):not(.hole) {
+  background: color-mix(in srgb, var(--text) 14%, var(--surface-3));
+}
+/* one continuous surface: the squares stop being separate objects */
+:root[data-board="flat"] .cell:not([class*="goal"]):not(.hole) {
+  background: var(--surface-2);
+  border-radius: 0;
+}
+:root[data-board="flat"] .board-wrap { background: var(--surface-2); }
+/* nothing but the lines and what is standing on them */
+:root[data-board="bare"] .cell:not([class*="goal"]):not(.hole) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+:root[data-board="bare"] .board-wrap { background: transparent; box-shadow: none; padding: 0; }
+
+/* ============================================================
+   Appearance screen
+   ------------------------------------------------------------
+   Every swatch is drawn with the same variables the real thing uses, so a
+   preview cannot drift from what it is previewing. The palette chips are the
+   exception: they have to show a palette you are NOT currently using, so they
+   set their three colours literally — and those are the only literal colours
+   left in the stylesheet.
+   ============================================================ */
+.look-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 34px; padding: 0 12px;
+  border: 0; border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--muted);
+  font: inherit; font-size: 12.5px; font-weight: 600;
+  cursor: pointer;
+  transition: background .15s var(--ease), color .15s var(--ease), box-shadow .15s var(--ease);
+}
+.look-btn svg { width: 15px; height: 15px; }
+.look-btn:hover { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+.look-wrap {
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 420px);
+  gap: 32px;
+  align-items: start;
+  width: min(820px, 100%);
+}
+.look-preview { display: flex; flex-direction: column; align-items: center; gap: 14px; position: sticky; top: 24px; }
+.look-board-frame { --cell: clamp(26px, 5.4vw, 46px); --gap: calc(var(--cell) * 0.22); display: block; }
+.look-board-frame .board { margin: 0 auto; }
+.look-preview .board { padding: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-soft); border-radius: var(--r-lg); }
+:root[data-board="bare"] .look-preview .board { background: transparent; box-shadow: none; }
+
+.look-sets { display: flex; flex-direction: column; gap: 20px; }
+.look-row { display: flex; flex-direction: column; gap: 9px; }
+.look-head {
+  margin: 0;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--faint);
+}
+.look-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.look-opt {
+  flex: 1 1 88px;
+  max-width: 124px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 11px 8px;
+  border: 0; border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s var(--ease), box-shadow .15s var(--ease), color .15s var(--ease);
+}
+.look-opt:hover { background: var(--surface-2); color: var(--text); }
+.look-opt.on { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
+.look-label { font-size: 11.5px; font-weight: 600; }
+
+.look-sw { display: block; width: 34px; height: 22px; }
+.look-mode svg, .look-snd svg { width: 22px; height: 22px; display: block; margin: 0 auto; color: var(--muted); }
+.look-opt.on .look-mode svg, .look-opt.on .look-snd svg { color: var(--accent); }
+
+/* palette chips: ground, you, your opponent — the only literal colours in the file */
+.look-sw[data-pal] { display: flex; align-items: stretch; gap: 0; border-radius: var(--r-xs); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.look-sw[data-pal] i { flex: 1 1 0; }
+.look-sw[data-pal="press"] .sw-bg { background: #eee7dd; } .look-sw[data-pal="press"] .sw-me { background: #b8401f; } .look-sw[data-pal="press"] .sw-opp { background: #23467e; }
+.look-sw[data-pal="dusk"] .sw-bg { background: #ece5da; } .look-sw[data-pal="dusk"] .sw-me { background: #8f5405; } .look-sw[data-pal="dusk"] .sw-opp { background: #57338f; }
+.look-sw[data-pal="signal"] .sw-bg { background: #ece2e8; } .look-sw[data-pal="signal"] .sw-me { background: #a3176b; } .look-sw[data-pal="signal"] .sw-opp { background: #0b5f72; }
+.look-sw[data-pal="moss"] .sw-bg { background: #e8e8da; } .look-sw[data-pal="moss"] .sw-me { background: #9c4a1f; } .look-sw[data-pal="moss"] .sw-opp { background: #15616d; }
+:root[data-theme="dark"] .look-sw[data-pal="press"] .sw-bg { background: #11151c; }
+:root[data-theme="dark"] .look-sw[data-pal="dusk"] .sw-bg { background: #15121c; }
+:root[data-theme="dark"] .look-sw[data-pal="signal"] .sw-bg { background: #0f161b; }
+:root[data-theme="dark"] .look-sw[data-pal="moss"] .sw-bg { background: #101410; }
+
+.look-shape i { display: block; width: 22px; height: 22px; margin: 0 auto; background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line); }
+/* Each swatch has to show what the pawn will actually look like, which means two things.
+   First, every modifier is scoped the same way as the base — `.look-pawn .pw` is two classes
+   and a bare `.pw-ring` is one, so the base won every property they had in common and Ring
+   silently drew a filled disc while Block drew a circle. Second, the thicknesses are ratios
+   of the swatch, matched to the ratios the real pawn has on a board: an inset ring is "this
+   fraction of the disc", not "four pixels", and four pixels on a 22px swatch is more than
+   twice the ring a pawn actually carries. */
+.look-pawn .pw { display: block; width: 22px; height: 22px; margin: 0 auto; background: var(--me); border-radius: 50%; }
+.look-pawn .pw-token { box-shadow: inset 0 0 0 1.8px color-mix(in srgb, var(--me) 52%, var(--shade)); }
+.look-pawn .pw-solid { box-shadow: none; }
+.look-pawn .pw-ring { background: transparent; box-shadow: inset 0 0 0 3.2px var(--me); }
+.look-pawn .pw-block {
+  width: 20px; height: 20px;
+  /* the real block pawn is about twice this across, so half the radius keeps the same
+     roundness, and it follows the square/round corner setting exactly as the pawn does */
+  border-radius: calc(var(--r-sm) / 2);
+  box-shadow: inset 0 0 0 1.8px color-mix(in srgb, var(--me) 52%, var(--shade));
+}
+
+.look-board { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 24px; height: 24px; margin: 0 auto; }
+.look-board i { display: block; border-radius: 1px; background: var(--surface-3); }
+.bd-checker i:nth-child(2), .bd-checker i:nth-child(3) { background: color-mix(in srgb, var(--text) 26%, var(--surface-3)); }
+.bd-flat { gap: 0; } .bd-flat i { background: var(--surface-3); border-radius: 0; }
+.bd-bare i { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* How a wall gets placed. Left: one taken out of the rail and held above it. Right: four squares
+   with the wall already lying in the gap between them, which is what the hover preview shows. */
+.look-wp { position: relative; width: 34px; height: 22px; }
+.look-wp i { position: absolute; display: block; }
+.wp-rail { left: 3px; right: 3px; bottom: 2px; height: 4px; border-radius: 2px; background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line); }
+.wp-arrow { left: 9px; bottom: 10px; width: 16px; height: 4px; border-radius: 2px; background: var(--muted); }
+.wp-cells {
+  left: 7px; top: 1px; width: 20px; height: 20px;
+  background:
+    linear-gradient(var(--surface-3), var(--surface-3)) 0 0 / 9px 8px no-repeat,
+    linear-gradient(var(--surface-3), var(--surface-3)) 11px 0 / 9px 8px no-repeat,
+    linear-gradient(var(--surface-3), var(--surface-3)) 0 12px / 9px 8px no-repeat,
+    linear-gradient(var(--surface-3), var(--surface-3)) 11px 12px / 9px 8px no-repeat;
+}
+.wp-slot { left: 7px; top: 9px; width: 20px; height: 4px; border-radius: 2px; background: var(--muted); }
+.look-opt.on .wp-arrow, .look-opt.on .wp-slot { background: var(--accent); }
+
+@media (max-width: 860px) {
+  .look-wrap { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .look-preview { position: static; }
+}
+
+/* ---------- reading an earlier position mid-game ---------- */
+/* The bar is the review's scrubber — it carries .rv-nav and takes all of its shape from
+   there, so the two cannot drift apart. Nothing is left to say about it here. */
+.icon-btn.on { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* the board says plainly that what you are looking at is not the live game */
+.status.rewound { color: var(--accent); font-weight: 600; }
+#game.rewound-view .board-wrap { box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* ---------- lessons ---------- */
+/* The list borrows the history list's shape, because it is the same kind of thing: a column of
+   things you can open. The panel borrows the analysis panel's, for the same reason. */
+.lesson-group {
+  /* The group headings carry the spacing now that the paragraphs under them are gone. */
+  margin: 20px 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.lesson-groupnote { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.lesson-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; }
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 14px;
+  text-align: left;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  cursor: pointer;
+  transition: background .18s, box-shadow .18s, transform .12s;
+}
+.lesson-card:hover { box-shadow: inset 0 0 0 1px var(--line); }
+.lesson-card:active { transform: translateY(1px); }
+.lesson-card-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+.lesson-card-note { font-size: 12px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+/* A finished lesson keeps its place and says so quietly, rather than disappearing: you may
+   well want to walk a line again. */
+.lesson-card.done .lesson-card-name::after {
+  content: "done";
+  margin-left: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* An idea opens under its own card instead of taking you to a board. The head keeps the card
+   shape so the three groups read as one list; the body is set in the panel's own text size. */
+.lesson-idea { display: flex; flex-direction: column; }
+.lesson-idea.open .idea-head { box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-md) var(--r-md) 0 0; }
+.idea-head .lesson-card-name::before {
+  content: "+";
+  display: inline-block;
+  width: 12px;
+  margin-right: 2px;
+  color: var(--faint);
+  font-weight: 700;
+}
+.lesson-idea.open .idea-head .lesson-card-name::before { content: "\2212"; }
+.idea-body {
+  padding: 2px 14px 12px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  border-top: 1px solid var(--line-soft);
+}
+.idea-body[hidden] { display: none; }
+.idea-body p { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+/* Deux classes, pour passer devant `.idea-body p` sans !important. */
+.idea-body .idea-from {
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lesson { width: min(560px, 100%); border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-soft); }
+.lesson[hidden] { display: none; }
+.lesson-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.lesson-ask { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.lesson-say { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; text-wrap: pretty; }
+.lesson-say.good { color: var(--good, #2f7d4f); }
+.lesson-say.bad { color: var(--danger); }
+.lesson-actions { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.lesson-actions .btn { flex: 1 1 auto; }
+
+/* ---- setting a position up on the analysis board ---- */
+/* A wall you can take off again says so under the pointer; a pawn you have picked up by tapping
+   has to look picked up, since nothing else on the board has changed. */
+/* Every empty square is a target while setting up, which is the point -- but drawing all 79 of
+   them as move dots turns the board into a field of pieces. They wait until a pawn is in hand. */
+.board.setup .cell.movable::after { content: none; }
+.board.setup.su-hold .cell.movable::after { content: ""; }
+.board.setup.su-hold-opp .cell.movable::after {
+  background: var(--opp);
+  box-shadow: 0 0 0 calc(var(--cell) * 0.13125) color-mix(in srgb, var(--opp) 15%, transparent);
+}
+.wall.liftable { cursor: pointer; }
+.wall.liftable:hover { outline: 2px solid var(--danger); outline-offset: 1px; }
+.pawn.picked {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  animation: pulse 1.1s var(--ease) infinite;
+}
+@keyframes pulse { 0%, 100% { outline-color: var(--accent); } 50% { outline-color: transparent; } }
+
+.setup-say { margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.setup-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.setup-label { font-size: 11.5px; font-weight: 600; color: var(--faint); flex: 0 0 auto; }
+/* Four seats' worth of pills do not fit a 230px column on one line, and a clipped "Right" is
+   worse than a second row. */
+.setup-seg { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; min-width: 0; }
+.setup-pill {
+  border: 0; cursor: pointer; font: inherit;
+  padding: 5px 10px;
+  border-radius: var(--r-sm, 8px);
+  font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--muted);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.setup-pill:hover { color: var(--text); }
+/* --pc is the seat's own colour, set by the .mine/.opp/.p0-.p3 classes every other coloured
+   piece on the page uses, so four seats need no extra rules here. */
+.setup-pill.on { background: var(--pc, var(--accent)); color: var(--on-accent); box-shadow: none; }
+.setup-hands { display: flex; flex-direction: column; gap: 6px; }
+.setup-hand { display: flex; align-items: center; gap: 7px; }
+.setup-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; background: var(--pc, var(--muted)); }
+.setup-num { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
+.setup-step {
+  border: 0; cursor: pointer; font: inherit;
+  width: 22px; height: 22px; line-height: 1;
+  border-radius: var(--r-sm, 7px);
+  color: var(--muted);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+.setup-step:hover { color: var(--text); background: var(--surface-3, var(--surface-2)); }
+.setup-actions { display: flex; gap: 6px; margin-top: 14px; }
+.setup-actions .btn { flex: 1 1 auto; }
+
+/* The lesson's move track. It lives in the gap between the two wall boxes, which only exists
+   once the rails have turned into tall side cards — so it is display:none until then rather
+   than squeezing itself between the opponent's rail and the board on a phone. */
+.lesson-track { display: none; }
+.lt-head {
+  font-size: 10px; font-weight: 800; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--faint);
+  margin-bottom: 9px;
+}
+.lt-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 4px 9px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.lt-lab { font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
+.lt-n { font-size: 11px; color: var(--faint); }
+.lt-mv { font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
+/* Prefixed, all three of them: a global `.soon` badge is already defined further up and it is
+   position:absolute, which quietly lifted every unplayed move out of the grid. */
+.lt-mv.lt-done { color: var(--text); }
+.lt-mv.lt-now { color: var(--accent); }
+.lt-mv.lt-soon { color: var(--faint); }
+
+/* The route an explanation is about, drawn with the same weight, head and opacity as the
+   best-move arrow: one kind of line on this board, and only the colour says what it means.
+   Red when it is the opponent's way home being cut — the sentence says "their route" and the
+   board shows which one — green when it is your own being run down. */
+.route polyline { fill: none; stroke: var(--rc, var(--muted)); }
+.route polygon { fill: var(--rc, var(--muted)); }
+.route { opacity: .95; }
+.route.threat { --rc: var(--danger); }
+/* Your own route is the one case that shares a colour with something else on the board: the
+   best-move arrow is green too, and when the recommendation is the first step of that route the
+   two lie on top of each other. Full weight, one step back, so the recommendation stays first. */
+.route.own { --rc: var(--good); opacity: .7; }
+
+/* What the move is worth over the next one. Quieter than the explanation above it: it is the
+   footnote that answers "why not the one I was going to play", not the point. */
+.eng-alt {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--faint);
+  text-wrap: pretty;
+}
+
+.eng-why {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.eng-why[hidden] { display: none; }
+
+/* Wide and landscape: the lessons stop being a 340px column with a thousand pixels of empty
+   board either side. A phone in portrait has exactly one column's worth of room and keeps it;
+   a desktop screen is landscape almost by definition, and a list of ten cards read one at a
+   time down a narrow strip is a list that has to be scrolled for no reason.
+   The panel widens and each list becomes a grid that fills the width with whole cards, so the
+   number of columns follows the window instead of being decided here. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .lessons-panel {
+    width: min(1040px, 92vw);
+    align-items: stretch;      /* the panel centres its children; the lists want the full width */
+    text-align: left;
+  }
+  .lessons-panel .panel-title { text-align: center; }
+  .lesson-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 8px;
+  }
+  /* Cards in a grid row are stretched to the tallest, so the notes no longer set the height
+     and the names line up across the row. */
+  .lesson-card { height: 100%; }
+  .lessons-panel .history-actions { justify-content: flex-start; }
+}
+
+
+/* ---------- The room code, on the board ----------
+   A friend game now starts at the board rather than at a screen with a code on it, so the code
+   has to travel with the game: this sits in the HUD for as long as the room exists, for the
+   host, the guest and anyone watching. On a phone the HUD is already tight, so the label goes
+   and the chip keeps only what cannot be guessed — the code and the button that copies it. */
+.room-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px 5px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 12.5px;
+  line-height: 1;
+}
+.room-chip[hidden] { display: none; }
+.room-chip-label { color: var(--muted); letter-spacing: .04em; }
+.room-chip-code {
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-indent: .12em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.room-chip-copy {
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11.5px;
+}
+.room-chip-copy:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+.rc-glyph { display: none; }
+.room-chip-specs { color: var(--muted); font-size: 11.5px; }
+.room-chip-specs[hidden] { display: none; }
+
+/* ---------- Watching ---------- */
+.join-note { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--faint); }
+.chat-msg.watcher .chat-name { color: var(--muted); font-style: italic; }
+.chat-msg.watcher .chat-name::after { content: " (watching)"; font-weight: 400; font-size: 11px; }
+
+.emote-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 13px 0;
+}
+.emote-bar[hidden] { display: none; }
+.emote-btn {
+  border: none;
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 16px;
+  line-height: 1.1;
+}
+.emote-btn:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Reactions drift up over the board and take themselves away again. They must never be in the
+   way of a move, hence pointer-events: none on the layer itself. */
+.emote-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.emote-pop {
+  position: absolute;
+  bottom: 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: emote-rise 2.4s ease-out forwards;
+}
+.emote-glyph { font-size: 30px; line-height: 1; }
+.emote-who {
+  font-size: 10.5px;
+  color: var(--muted);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--r-sm);
+  padding: 1px 5px;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@keyframes emote-rise {
+  0%   { opacity: 0; transform: translateY(14px) scale(.8); }
+  14%  { opacity: 1; transform: translateY(0) scale(1); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-58px) scale(.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emote-pop { animation: emote-fade 2.4s linear forwards; }
+  @keyframes emote-fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+@media (max-width: 560px) {
+  .room-chip { padding: 4px 5px 4px 7px; gap: 4px; }
+  .room-chip-label { display: none; }
+  /* the word costs more room than the HUD has on a phone; the button keeps its aria-label */
+  .room-chip-copy { padding: 4px 6px; font-size: 13px; }
+  .rc-word { display: none; }
+  .rc-glyph { display: inline; }
+  .room-chip-code { letter-spacing: .06em; text-indent: .06em; font-size: 12px; }
+}
+
+
+/* ---------- Exploring a line that was never played ----------
+   A branch has to be unmistakable at a glance, or you lose track of whether the board in front
+   of you is the game or your own idea. Draining the board is the cheapest honest signal: it
+   says "this is a sketch" without covering anything up or moving a single piece. */
+#game.exploring .board {
+  opacity: .82;
+  filter: saturate(.55);
+  transition: opacity .18s var(--ease), filter .18s var(--ease);
+}
+#game.exploring .board-wrap { box-shadow: var(--shadow-2), inset 0 0 0 1px var(--accent); }
+.rv-toggle.rv-back-game { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rv-back-game[hidden] { display: none; }
+.mv-cell.mv-branch { color: var(--accent); font-style: italic; }
+@media (prefers-reduced-motion: reduce) { #game.exploring .board { transition: none; } }
+
+/* Un bouton qui ne peut pas encore agir. Il n'est PAS `disabled`: desactive, il n'emettrait aucun
+   evenement, donc l'appui resterait sans reponse et sans explication. Il garde donc son clic et
+   dit ce qui manque; seule son allure annonce qu'il n'est pas pret. */
+.btn.not-ready {
+  opacity: .5;
+  box-shadow: none;
+}
+.btn.not-ready:hover { opacity: .62; }
+
+/* ============================================================
+   Super Tic-Tac-Toe
+   ------------------------------------------------------------
+   Un second jeu sur la meme page. Il reprend les couleurs et les surfaces du premier -- c'est le
+   meme site, pas un module colle dessus -- mais sa geometrie n'a rien a voir: neuf plateaux dans
+   un plateau, et le plus important a montrer n'est pas une piece, c'est OU l'on a le droit de
+   jouer. D'ou le poids mis sur le surlignage plutot que sur les marques.
+   ============================================================ */
+
+.sttt-screen { flex-direction: column; align-items: center; justify-content: center; padding: 14px; }
+/* `max-width: 640px` seul ne protege de rien: c'est un plafond, pas un plancher, et un enfant
+   qui reclame plus large pousse quand meme. D'ou le `min(...)` et le `min-width: 0`, qui
+   autorisent la colonne a RETRECIR -- sans quoi la largeur intrinseque de la ligne d'etat
+   devenait celle de la page et le plateau sortait par la droite sur telephone. */
+.sttt-wrap {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  width: 100%; max-width: min(640px, 100%); min-width: 0;
+}
+
+.sttt-hud {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; width: 100%; max-width: 100%; min-width: 0; min-height: 34px;
+  flex-wrap: wrap;
+}
+.sttt-who {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-weight: 600; color: var(--muted);
+  padding: 4px 10px; border-radius: 999px; border: 1px solid transparent;
+  white-space: nowrap;
+  transition: color .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+}
+#sttt-p0 { color: var(--me); }
+#sttt-p1 { color: var(--opp); }
+/* Le trait ne se lit pas a la couleur seule: les deux camps sont deja colores en permanence.
+   C'est le cerne et le fond qui disent a qui de jouer. */
+.sttt-who.on { border-color: currentColor; background: color-mix(in srgb, currentColor 12%, transparent); }
+.sttt-who.won { border-color: currentColor; background: color-mix(in srgb, currentColor 22%, transparent); }
+.sttt-status { flex: 1 1 0; min-width: 0; text-align: center; color: var(--muted); font-size: .92rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Le grand plateau. Un carre, quoi qu'il arrive: une grille de neuf qui s'etire devient illisible
+   parce que les trois niveaux de trait (case, plateau, jeu) cessent d'etre paralleles. */
+.sttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: min(100%, 72vh, 620px);
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  background: var(--line);
+  border-radius: 12px;
+}
+.sttt-sq {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 3px;
+  border: 2px solid transparent;
+  transition: border-color .16s var(--ease), background .16s var(--ease), opacity .16s var(--ease);
+}
+/* Le plateau ou l'on DOIT jouer. C'est l'information la plus utile de l'ecran, donc elle est
+   portee par trois choses a la fois -- le cerne, le fond et la lueur -- et pas par la seule
+   couleur d'accent, que l'oeil perd au milieu de neuf cadres. */
+.sttt-sq.sttt-open {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* Envoye sur un plateau plein: tout est ouvert. Les marquer tous comme "le" plateau impose
+   mentirait, donc c'est un signe plus discret, repete partout. */
+.sttt-sq.sttt-anyopen { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.sttt-sq.sttt-shut { opacity: .55; }
+.sttt-sq.own0 { background: color-mix(in srgb, var(--me) 14%, var(--surface)); }
+.sttt-sq.own1 { background: color-mix(in srgb, var(--opp) 14%, var(--surface)); }
+
+/* La marque du plateau gagne, posee par-dessus les neuf cases. Elle doit se lire d'un coup d'oeil
+   -- c'est elle qui porte la partie -- sans effacer les cases, qui restent jouables ici. */
+.sttt-own {
+  position: absolute; inset: 0;
+  /* Un rond DESSINE, pas le caractere rond. Le caractere posait trois problemes a la fois: il
+     occupe une fraction de son cadran, donc il restait petit; son trait est celui de la fonte,
+     donc epais; et il repose sur une ligne de base, donc le centrer centre sa ligne et pas le
+     cercle -- il sortait haut et a gauche. Un cercle en SVG se place et s'epaissit au trait. */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .16s var(--ease);
+}
+.sttt-own.on { opacity: 1; }
+.sttt-own svg { display: block; width: 100%; height: 100%; }
+.sttt-sq.own0 .sttt-own { color: color-mix(in srgb, var(--me) 38%, transparent); }
+.sttt-sq.own1 .sttt-own { color: color-mix(in srgb, var(--opp) 38%, transparent); }
+/* Les coups d'un plateau deja pris s'effacent sans disparaitre: ils restent jouables, donc on
+   doit pouvoir lire quelles cases sont libres, mais ils ne disputent plus la lecture d'ensemble. */
+.sttt-sq.own0 .sttt-cell, .sttt-sq.own1 .sttt-cell { opacity: .45; }
+.sttt-sq.own0 .sttt-cell.last, .sttt-sq.own1 .sttt-cell.last { opacity: .8; }
+
+.sttt-cell {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0;
+  border: 0; border-radius: 4px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  color: var(--muted);
+  font-size: min(4.6vw, 26px); line-height: 1; font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .12s var(--ease), transform .12s var(--ease);
+}
+.sttt-cell.p0 { color: var(--me); }
+.sttt-cell.p1 { color: var(--opp); }
+/* Une case qui n'est pas offerte: elle garde son clic -- il explique le refus -- mais rien dans
+   son allure ne la propose. */
+.sttt-cell.shut { cursor: default; }
+.sttt-cell.shut:not(.p0):not(.p1) { background: color-mix(in srgb, var(--bg) 25%, transparent); }
+.sttt-sq.sttt-open .sttt-cell:not(:disabled):hover,
+.sttt-sq.sttt-anyopen .sttt-cell:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+/* Le dernier coup joue. Sans lui, un coup arrive par le reseau ou pose par la machine apparait
+   quelque part dans quatre-vingt-une cases et il faut le chercher. */
+.sttt-cell.last { box-shadow: inset 0 0 0 2px currentColor; }
+.sttt-board.sttt-over .sttt-cell { cursor: default; }
+
+.sttt-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.sttt-code { font-family: var(--mono, monospace); letter-spacing: .12em; color: var(--muted); }
+
+/* Le menu du jeu, qui EST un morpion.
+   Les traits sont ceux d'un morpion dessine a la main: deux verticales et deux horizontales, et
+   RIEN autour. C'est ce qui distingue le dessin d'une grille de cartes -- un cadre exterieur en
+   ferait un tableau. Ils sont portes par les bordures des cases centrales, donc ils suivent la
+   grille sans element en plus. */
+.sttt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* Des rangees EGALES, pas des rangees qui suivent leur contenu. Le champ de code rendait la
+     rangee du milieu plus haute que les deux autres, et un morpion dont les traits ne sont pas
+     a intervalles reguliers ne se lit plus comme un morpion. */
+  grid-auto-rows: 1fr;
+  /* QUATRE TRAITS, et rien d'autre. Pas d'ecart, pas de fond, pas de marge: des cases pleines
+     separees par des intervalles font un pave raye, pas un morpion. Un morpion, c'est du vide
+     sur lequel on a tire deux traits dans un sens et deux dans l'autre. Les traits sont portes
+     par les cases elles-memes, donc ils tombent exactement au tiers et aux deux tiers. */
+  gap: 0;
+  padding: 0;
+  background: none;
+  width: 100%;
+  margin: 6px 0 2px;
+}
+.sttt-grid > :nth-child(3n+1), .sttt-grid > :nth-child(3n+2) { border-right: 6px solid var(--line); }
+.sttt-grid > :nth-child(-n+6) { border-bottom: 6px solid var(--line); }
+.sg-cell {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 3px;
+  /* Sans ca une case de grille ne descend jamais sous la largeur de son contenu: la rangee du
+     bas, qui porte un champ de code et un bouton, imposait sa largeur aux trois colonnes et le
+     panneau sortait de l'ecran sur telephone. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  min-height: 92px;
+  padding: 14px 15px;
+  text-align: left;
+  /* Sept des neuf cases sont des <button>, et un bouton ne reprend pas la police de la page:
+     elles sortaient en Arial 13.3 pendant que la case "Join a room", qui est un <form>, sortait
+     dans la police du site. Le reste de la feuille habille ses boutons un par un, celle-ci avait
+     ete oubliee. */
+  font: inherit;
+  /* La case porte les traits, pas le bouton: le bouton est pose DEDANS, en retrait. Un bouton
+     qui irait jusqu'au trait le collerait, et neuf cases pleines bord a bord redeviennent un
+     pave raye. Le retrait laisse un couloir vide de chaque cote de chaque trait. */
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  cursor: pointer;
+}
+/* Le bouton lui-meme: meme habillage que les tuiles du menu du site. */
+.sg-cell:not(.sg-mark)::before {
+  content: ''; position: absolute; inset: 5px;
+  border-radius: var(--r-xs);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  transition: background .15s var(--ease), box-shadow .15s var(--ease);
+  pointer-events: none;
+}
+/* Survol: le bord d'attaque s'allume, comme sur une tuile du menu. */
+.sg-cell:not(.sg-mark):hover::before { background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--line), inset 4px 0 0 var(--accent); }
+.sg-cell:not(.sg-mark):active::before { box-shadow: inset 0 0 0 1px var(--accent), inset 4px 0 0 var(--accent); }
+.sg-cell:not(.sg-mark):focus-visible::before { background: var(--surface-3); }
+/* Le fond est un pseudo-element positionne, donc il se peint APRES le texte, qui ne l'est pas.
+   Sans ca le bouton recouvre son propre libelle. */
+.sg-cell > * { position: relative; }
+.sg-name { font-weight: 600; }
+.sg-note { font-size: .8rem; color: var(--muted); font-weight: 400; line-height: 1.25; }
+.sg-joinrow { display: flex; gap: 5px; width: 100%; margin-top: 6px; }
+.sg-joinrow .code-input { flex: 1 1 0; min-width: 0; text-align: center; padding: 8px 6px; font-size: .95rem; }
+.sg-joinrow .qj-go { flex: 0 0 auto; padding: 0 11px; }
+/* Les deux cases qui ne sont pas des boutons: elles finissent le dessin, et rien dans leur
+   allure ne doit inviter a cliquer. */
+.sg-mark {
+  align-items: center; justify-content: center;
+  font-size: 2rem; cursor: default; pointer-events: none;
+  color: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+.sg-mark.sg-x { color: color-mix(in srgb, var(--me) 34%, transparent); }
+.sg-mark.sg-o { color: color-mix(in srgb, var(--opp) 34%, transparent); }
+
+.sttt-panel { min-width: 0; }
+/* Le pied du menu, comme celui du site: pose sous le plateau et centre dessous. */
+.sttt-foot { align-self: center; margin-top: 12px; }
+.sttt-how { margin-top: 10px; color: var(--muted); font-size: .9rem; line-height: 1.5;
+  text-align: left; max-width: 52ch; align-self: center; }
+.sttt-how p { margin: 0 0 8px; }
+.sttt-how b { color: var(--text); }
+
+/* L'autre jeu, depuis le menu du site: une icone dans un coin, pas une tuile. Meme discretion
+   que le bouton de musique -- faible au repos, nette quand on la cherche -- parce que les deux
+   repondent a la meme sorte de question: quelque chose qui n'est pas la partie en cours.
+   En haut a gauche: le coin y est vide aux deux largeurs (la marque du menu est centree a 106
+   sur telephone, posee a 180 sur grand ecran) et le bouton de musique garde le bas a lui. */
+.corner-link {
+  /* Posee dans la page, pas collee a l'ecran: elle reste au coin haut gauche du menu et s'en
+     va avec lui quand on defile. Un flottant au meme endroit volait le coin de la tuile qui
+     passait dessous, et un doigt qui vise une tuile se retrouvait sur un autre jeu. Le repere
+     est #app, le seul ancetre positionne, qui commence au coin de la page. */
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 40;
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); opacity: .38;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity .18s var(--ease), color .18s var(--ease);
+}
+.corner-link svg { width: 19px; height: 19px; display: block; }
+.corner-link:hover, .corner-link:focus-visible { opacity: 1; color: var(--accent); }
+
+@media (max-width: 760px) {
+  .sg-cell { min-height: 76px; padding: 10px 8px; }
+  .sg-note { font-size: .74rem; }
+  .sg-mark { font-size: 1.5rem; }
+  /* Un tiers d'un telephone ne tient pas un champ ET un bouton cote a cote. */
+  .sg-joinrow { flex-direction: column; gap: 4px; }
+  .sg-joinrow .code-input { padding: 8px 4px; letter-spacing: .08em; font-size: .9rem; }
+  .sg-joinrow .qj-go { width: 100%; padding: 6px 0; }
+  .corner-link { left: max(4px, env(safe-area-inset-left)); top: max(4px, env(safe-area-inset-top)); width: 30px; height: 30px; }
+}
+
+@media (max-width: 760px) {
+  .sttt-board { width: min(100%, 60vh); gap: 6px; padding: 6px; }
+  .sttt-sq { gap: 2px; padding: 2px; }
+  .sttt-hud { font-size: .88rem; row-gap: 4px; }
+  .sttt-who { padding: 3px 7px; gap: 5px; }
+  /* Les deux pastilles ne retrecissent pas (un nom coupe en deux ne se lit pas), donc c'est la
+     ligne d'etat qui passe dessous. Elle est la seule des trois a pouvoir changer de place sans
+     rien perdre, et sur un telephone les trois cote a cote ne tiennent pas. */
+  .sttt-status { order: 3; flex: 1 0 100%; text-align: left; }
+}
