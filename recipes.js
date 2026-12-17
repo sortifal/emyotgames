@@ -39,7 +39,7 @@ window.CRAFTING_RECIPES = [
   {
     name: 'emyot.fun',
     note: 'Four corners, four games, no server in the middle.',
-    href: 'https://emyotyyy.github.io/emyot.fun/',
+    href: 'emyot.fun/',
     pattern: ['js', '', 'js', '', '', '', 'js', '', 'js']
   },
   {

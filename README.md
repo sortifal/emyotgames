@@ -13,6 +13,7 @@ index.html      the landing page
 now/            the /now page
 404.html        served by GitHub Pages for any missing path
 og.html         source of assets/og.png (the link preview card)
+emyot.fun/      the games shelf, copied from EmyoTyyy/emyot.fun (MIT)
 
 srt-bw/         the SRT-B&W design system, vendored
   tokens.css    colours, type, spacing, sizes (dark default, light, auto)
@@ -42,6 +43,16 @@ repository (`js/core/ast.js`, `js/core/reduce.js`, `js/ui/layout.js`), so a
 diagram here and the same term there are drawn by the same code. Each step
 carries stable segment ids so that a line surviving a reduction slides to its
 new place instead of being redrawn. Regenerate rather than edit it.
+
+## The games shelf
+
+`emyot.fun/` is the `site/` folder of
+[EmyoTyyy/emyot.fun](https://github.com/EmyoTyyy/emyot.fun) at commit `dd79935`,
+copied in unchanged apart from the footer's "Made by EmyoT", which now links
+back to this landing page. Its MIT licence is in `emyot.fun/LICENSE`. It keeps
+its own look rather than SRT-B&W. To update it, copy `site/` from a newer
+checkout over this folder and re-apply that one footer change. Detour is not
+part of it and is still linked at emyotyyy.github.io/detour/.
 
 ## Link preview
 
